@@ -75,6 +75,10 @@ func (c *Client) tryMatchIPMILANResponse(recv []byte, wantSeq, wantCmd uint8) (b
 		c.DebugBytes("dropped recv (rmcp unpack failed)", recv, 16)
 		return false, nil
 	}
+	if err := c.verifyInbound20(recv, rmcp); err != nil {
+		c.DebugfYellow("drop recv: %s\n", err)
+		return false, nil
+	}
 	ipmiRes, err := c.parseIPMIResponseFromRmcp(rmcp)
 	if err != nil {
 		c.DebugfYellow("drop recv: parseIPMIResponseFromRmcp failed: %s\n", err)

@@ -229,6 +229,9 @@ func (c *Client) parseInboundSOLPacket(recv []byte) (*types.SOLPayloadPacket, er
 	if rmcp.Session20 == nil {
 		return nil, fmt.Errorf("not an RMCP+ session packet")
 	}
+	if err := c.verifyInbound20(recv, rmcp); err != nil {
+		return nil, err
+	}
 	hdr := rmcp.Session20.SessionHeader20
 	if hdr.PayloadType != types.PayloadTypeSOL {
 		return nil, fmt.Errorf("payload type %s is not SOL", hdr.PayloadType)

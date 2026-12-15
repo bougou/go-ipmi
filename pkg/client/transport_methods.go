@@ -104,6 +104,10 @@ func (c *Client) ParseRmcpResponse(ctx context.Context, msg []byte, cmd types.Co
 	}
 	c.Debug("<<<<<< RMCP Response", rmcp)
 
+	if err := c.verifyInbound20(msg, rmcp); err != nil {
+		return err
+	}
+
 	if rmcp.ASF != nil {
 		if int(rmcp.ASF.DataLength) != len(rmcp.ASF.Data) {
 			return fmt.Errorf("asf Data Length not equal")

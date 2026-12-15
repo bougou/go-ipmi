@@ -15,13 +15,15 @@ func TestOpenSessionAcceptsOnlyRequestedAlgorithms(t *testing.T) {
 	for _, tc := range []struct {
 		name                string
 		requested, returned types.CipherSuiteID
+		wrongConsoleID      bool
 	}{
-		{"explicit suite zero", 0, 0},
-		{"matching authenticated suite", 3, 3},
-		{"unrequested suite zero", 3, 0},
-		{"authentication differs", 1, 6},
-		{"integrity differs", 8, 12},
-		{"confidentiality differs", 3, 2},
+		{"explicit suite zero", 0, 0, false},
+		{"matching authenticated suite", 3, 3, false},
+		{"unrequested suite zero", 3, 0, false},
+		{"authentication differs", 1, 6, false},
+		{"integrity differs", 8, 12, false},
+		{"confidentiality differs", 3, 2, false},
+		{"console session ID differs", 3, 3, true},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			c := newTestClient(t, "user", "password")
@@ -38,7 +40,18 @@ func TestOpenSessionAcceptsOnlyRequestedAlgorithms(t *testing.T) {
 			})
 			c.udpClient.conn = conn
 			go func() {
-				if _, err := peer.Read(make([]byte, c.bufferSize)); err == nil {
+				req := make([]byte, c.bufferSize)
+				if n, err := peer.Read(req); err == nil {
+					// Echo the client's session ID, as a BMC does.
+					var open rmcpplus.OpenSessionRequest
+					if err := open.Unpack(req[16:n]); err != nil {
+						t.Errorf("unpack open session request: %v", err)
+						return
+					}
+					res.RemoteConsoleSessionID = open.RemoteConsoleSessionID
+					if tc.wrongConsoleID {
+						res.RemoteConsoleSessionID++
+					}
 					packet := protocol.BuildRMCPPlusPacket(uint8(types.PayloadTypeRmcpOpenSessionResponse), 0, 0, 0, res.Pack())
 					_, _ = peer.Write(packet)
 				}
@@ -47,7 +60,7 @@ func TestOpenSessionAcceptsOnlyRequestedAlgorithms(t *testing.T) {
 			if response == nil || response.ManagedSystemSessionID != res.ManagedSystemSessionID {
 				t.Fatalf("OpenSession did not decode the test response: %v", err)
 			}
-			if tc.requested == tc.returned {
+			if tc.requested == tc.returned && !tc.wrongConsoleID {
 				if err != nil || s.state != types.SessionStateOpenSessionReceived || s.bmcSessionID != res.ManagedSystemSessionID {
 					t.Fatalf("matching response: state %v, session ID %d, error %v", s.state, s.bmcSessionID, err)
 				}

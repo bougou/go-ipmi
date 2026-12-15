@@ -2,6 +2,7 @@ package client
 
 import (
 	"context"
+	"encoding/binary"
 	"fmt"
 
 	"github.com/bougou/go-ipmi/pkg/crypto"
@@ -17,8 +18,10 @@ func (c *Client) OpenSession(ctx context.Context) (response *rmcpplus.OpenSessio
 		return nil, fmt.Errorf("not valid cipher suite id: %#02x", cipherSuiteID)
 	}
 
-	// Choose our session ID for easy recognition in the packet dump
-	var remoteConsoleSessionID uint32 = 0xa0a1a2a3
+	// The BMC addresses its packets to this ID. On suites without integrity
+	// it is all that ties a packet to the session, so it must not be
+	// guessable. Zero means no session (v2.0§13.6).
+	remoteConsoleSessionID := randomSessionID()
 
 	authPayload, integPayload, cryptPayload := rmcpplus.NewAlgorithmPayloads(authAlg, integrityAlg, cryptAlg)
 
@@ -46,6 +49,9 @@ func (c *Client) OpenSession(ctx context.Context) (response *rmcpplus.OpenSessio
 		return response, types.NewRmcpStatusError(response.RmcpStatusCode)
 	}
 
+	if response.RemoteConsoleSessionID != remoteConsoleSessionID {
+		return response, fmt.Errorf("open session remote console session ID mismatch: sent %#08x, received %#08x", remoteConsoleSessionID, response.RemoteConsoleSessionID)
+	}
 	if types.AuthAlg(response.AuthAlg) != authAlg {
 		return response, fmt.Errorf("open session authentication algorithm mismatch: requested %#02x, received %#02x", uint8(authAlg), response.AuthAlg)
 	}
@@ -64,6 +70,14 @@ func (c *Client) OpenSession(ctx context.Context) (response *rmcpplus.OpenSessio
 	c.session.v20.state = types.SessionStateOpenSessionReceived
 
 	return response, nil
+}
+
+func randomSessionID() uint32 {
+	for {
+		if id := binary.LittleEndian.Uint32(crypto.RandomBytes(4)); id != 0 {
+			return id
+		}
+	}
 }
 
 func rakpAuthCodeMatches(alg types.AuthAlg, computed, received []byte) bool {

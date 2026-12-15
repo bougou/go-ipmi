@@ -25,6 +25,8 @@ func (c *Client) ActivatePayload(ctx context.Context, request *transport.Activat
 	if err == nil && request.PayloadType == types.PayloadTypeSOL {
 		c.lock()
 		c.session.v20.solInboundPayloadSize = response.InboundPayloadSize
+		c.session.v20.solEncrypted = request.EnableEncryption
+		c.session.v20.solAuthenticated = request.EnableAuthentication
 		c.unlock()
 	}
 	return

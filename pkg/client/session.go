@@ -85,6 +85,11 @@ type v20 struct {
 	// SOL inbound payload size reported by ActivatePayload
 	solInboundPayloadSize uint16
 
+	// SOL packet protection requested by a successful ActivatePayload
+	// (Table 24-2). It is per payload, not per session.
+	solEncrypted     bool
+	solAuthenticated bool
+
 	// for xRC4 encryption
 	rc4EncryptIV [16]byte
 	rc4DecryptIV [16]byte
