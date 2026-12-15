@@ -456,3 +456,60 @@ func TestUDPExchangeSocketDeadlineBeforeContextTimer(t *testing.T) {
 		})
 	}
 }
+
+func TestUDPStopRecvLoopUnderSteadyTraffic(t *testing.T) {
+	peer, err := net.ListenUDP("udp", &net.UDPAddr{IP: net.IPv4(127, 0, 0, 1)})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer peer.Close()
+	addr := peer.LocalAddr().(*net.UDPAddr)
+	c := NewUDPClient(addr.IP.String(), addr.Port).SetTimeout(time.Second)
+	defer c.Close()
+
+	got := make(chan struct{}, 1)
+	if err := c.StartRecvLoop(context.Background(), func([]byte) {
+		select {
+		case got <- struct{}{}:
+		default:
+		}
+	}); err != nil {
+		t.Fatal(err)
+	}
+	// Learn the client address from one datagram, then send to it more
+	// often than the receive loop's read tick.
+	if _, err := c.Exchange(context.Background(), strings.NewReader("hello")); err == nil {
+		t.Fatal("Exchange got a reply from a silent peer")
+	}
+	buf := make([]byte, 64)
+	_ = peer.SetReadDeadline(time.Now().Add(time.Second))
+	_, client, err := peer.ReadFromUDP(buf)
+	if err != nil {
+		t.Fatal(err)
+	}
+	stopFlood := make(chan struct{})
+	flooded := make(chan struct{})
+	go func() {
+		defer close(flooded)
+		tick := time.NewTicker(10 * time.Millisecond)
+		defer tick.Stop()
+		for {
+			select {
+			case <-stopFlood:
+				return
+			case <-tick.C:
+				_, _ = peer.WriteToUDP([]byte("push"), client)
+			}
+		}
+	}()
+	defer func() { close(stopFlood); <-flooded }()
+	select {
+	case <-got:
+	case <-time.After(time.Second):
+		t.Fatal("receive loop got no datagram")
+	}
+
+	stopped := make(chan error, 1)
+	go func() { c.StopRecvLoop(); stopped <- nil }()
+	_ = awaitUDPResult(t, stopped)
+}
