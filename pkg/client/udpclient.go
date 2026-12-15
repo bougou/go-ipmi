@@ -304,19 +304,22 @@ func (c *UDPClient) recvLoop(conn net.Conn, stop chan struct{}, done chan<- stru
 	buf := make([]byte, c.bufferSize)
 	c.lock.Unlock()
 	for {
-		// Poll the stop channel on a short read tick; the connection stays
-		// open so exchanges can resume direct reads after StopRecvLoop.
+		// Check stop before every read. Otherwise, inbound traffic
+		// faster than the read tick will never let the read time out.
+		select {
+		case <-stop:
+			return
+		default:
+		}
+		// The read tick bounds how long an idle socket delays stop. The
+		// connection stays open so exchanges can resume direct reads
+		// after StopRecvLoop.
 		_ = conn.SetReadDeadline(time.Now().Add(200 * time.Millisecond))
 		n, err := conn.Read(buf)
 		if err != nil {
 			var ne net.Error
 			if errors.As(err, &ne) && ne.Timeout() {
-				select {
-				case <-stop:
-					return
-				default:
-					continue
-				}
+				continue
 			}
 			return
 		}
