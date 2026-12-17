@@ -4,7 +4,6 @@ import (
 	"context"
 	"fmt"
 	"iter"
-	"strings"
 
 	"github.com/bougou/go-ipmi/pkg/types"
 )
@@ -32,6 +31,8 @@ func SensorFilterOptionIsSensorType(sensorTypes ...types.SensorType) func(sensor
 }
 
 // GetSensors retrieves all sensors with their current readings and status.
+// Check Sensor.ReadingError and Sensor.DetailError for per-sensor failures.
+// A failed SDR walk, invalid response, or insufficient privilege stops the list.
 //
 // Filter behavior:
 //   - If no filter options are provided, returns all sensors
@@ -41,12 +42,12 @@ func SensorFilterOptionIsSensorType(sensorTypes ...types.SensorType) func(sensor
 // Example usage:
 //
 //	// Get all fan sensors
-//	sensors, err := client.GetSensors(ctx, types.SensorFilterOptionIsSensorType(types.SensorTypeFan))
+//	sensors, err := c.GetSensors(ctx, client.SensorFilterOptionIsSensorType(types.SensorTypeFan))
 //
 //	// Get all temperature sensors with valid readings
-//	sensors, err := client.GetSensors(ctx,
-//	    types.SensorFilterOptionIsSensorType(types.SensorTypeTemperature),
-//	    types.SensorFilterOptionIsReadingValid)
+//	sensors, err := c.GetSensors(ctx,
+//	    client.SensorFilterOptionIsSensorType(types.SensorTypeTemperature),
+//	    client.SensorFilterOptionIsReadingValid)
 func (c *Client) GetSensors(ctx context.Context, filterOptions ...SensorFilterOption) ([]*types.Sensor, error) {
 	sensors := make([]*types.Sensor, 0)
 	err := c.walkSensors(ctx, filterOptions, func(sensor *types.Sensor) bool {
@@ -69,9 +70,9 @@ func (c *Client) GetSensors(ctx context.Context, filterOptions ...SensorFilterOp
 // Example usage:
 //
 //	// Get sensors that are either temperature or voltage sensors
-//	sensors, err := client.GetSensorsAny(ctx,
-//	    types.SensorFilterOptionIsSensorType(types.SensorTypeTemperature),
-//	    types.SensorFilterOptionIsSensorType(types.SensorTypeVoltage))
+//	sensors, err := c.GetSensorsAny(ctx,
+//	    client.SensorFilterOptionIsSensorType(types.SensorTypeTemperature),
+//	    client.SensorFilterOptionIsSensorType(types.SensorTypeVoltage))
 func (c *Client) GetSensorsAny(ctx context.Context, filterOptions ...SensorFilterOption) ([]*types.Sensor, error) {
 	return c.GetSensors(ctx, matchesAnySensorFilter(filterOptions))
 }
@@ -99,25 +100,48 @@ func (c *Client) GetSensorsStream(ctx context.Context, filterOptions ...SensorFi
 	}
 }
 
+// GetSensorMetadata returns the metadata for each Full or Compact sensor in
+// repository order. It reads no live values, so you can select the sensors
+// you want before calling GetSensorReadingConverted.
+func (c *Client) GetSensorMetadata(ctx context.Context) ([]types.SensorMeta, error) {
+	metadata := make([]types.SensorMeta, 0)
+	for meta, err := range c.walkSensorMetadata(ctx) {
+		if err != nil {
+			return nil, err
+		}
+		metadata = append(metadata, meta)
+	}
+	return metadata, nil
+}
+
+func (c *Client) walkSensorMetadata(ctx context.Context) iter.Seq2[types.SensorMeta, error] {
+	return func(yield func(types.SensorMeta, error) bool) {
+		for sdr, err := range c.walkSDRs(ctx) {
+			if err != nil {
+				yield(types.SensorMeta{}, err)
+				return
+			}
+			switch sdr.RecordHeader.RecordType {
+			case types.SDRRecordTypeFullSensor, types.SDRRecordTypeCompactSensor:
+				meta, err := sdr.SensorMeta()
+				if !yield(meta, err) || err != nil {
+					return
+				}
+			}
+		}
+	}
+}
+
 // walkSensors reads SDR metadata first so each matching record needs only one live sample.
 func (c *Client) walkSensors(ctx context.Context, filters []SensorFilterOption, yield func(*types.Sensor) bool) error {
 records:
-	for recordID := uint16(0); recordID != 0xffff; {
-		if err := ctx.Err(); err != nil {
-			return err
-		}
-		sdr, err := c.GetSDRParsed(ctx, recordID)
+	for meta, err := range c.walkSensorMetadata(ctx) {
 		if err != nil {
 			return err
 		}
-		recordID = sdr.NextRecordID
-		recordType := sdr.RecordHeader.RecordType
-		if recordType != types.SDRRecordTypeFullSensor && recordType != types.SDRRecordTypeCompactSensor {
-			continue
-		}
-		sensor, err := c.sdrToSensor(ctx, sdr)
+		sensor, err := c.readSensor(ctx, meta)
 		if err != nil {
-			return fmt.Errorf("sdrToSensor for record %#04x failed: %w", sdr.RecordHeader.RecordID, err)
+			return fmt.Errorf("read sensor for SDR %#04x: %w", meta.RecordID, err)
 		}
 		for _, filter := range filters {
 			if !filter(sensor) {
@@ -136,254 +160,89 @@ func (c *Client) GetSensorsAnyStream(ctx context.Context, filterOptions ...Senso
 	return c.GetSensorsStream(ctx, matchesAnySensorFilter(filterOptions))
 }
 
-// GetSensorByID returns the sensor with current reading and status by specified sensor number.
+// GetSensorByID returns the first sensor with this number. As with GetSensors,
+// check Sensor.ReadingError and Sensor.DetailError for recoverable failures.
 func (c *Client) GetSensorByID(ctx context.Context, sensorNumber uint8) (*types.Sensor, error) {
-	sdr, err := c.GetSDRBySensorID(ctx, sensorNumber)
+	sdr, err := c.getSDRBySensorIDRaw(ctx, sensorNumber)
 	if err != nil {
-		return nil, fmt.Errorf("GetSDRBySensorID failed, err: %w", err)
+		return nil, err
 	}
 
-	c.Debug("SDR", sdr)
-
-	sensor, err := c.sdrToSensor(ctx, sdr)
-	if err != nil {
-		return nil, fmt.Errorf("GetSensorFromSDR failed, err: %w", err)
-	}
-
-	return sensor, nil
+	return c.readSensorRecord(ctx, sdr)
 }
 
-// GetSensorByName returns the sensor with current reading and status by specified sensor name.
+// GetSensorByName looks up a sensor by name with the same error handling as GetSensorByID.
 func (c *Client) GetSensorByName(ctx context.Context, sensorName string) (*types.Sensor, error) {
-	sdr, err := c.GetSDRBySensorName(ctx, sensorName)
+	sdr, err := c.getSDRBySensorNameRaw(ctx, sensorName)
 	if err != nil {
-		return nil, fmt.Errorf("GetSDRBySensorName failed, err: %w", err)
+		return nil, err
 	}
 
-	c.Debug("SDR", sdr)
+	return c.readSensorRecord(ctx, sdr)
+}
 
-	sensor, err := c.sdrToSensor(ctx, sdr)
+// GetSensorFromSDR takes a fresh sample and requests details without looking up
+// the record again. It ignores previous readings and leaves the SDR unchanged.
+// Reading failures are returned directly. Optional detail failures are in Sensor.DetailError.
+func (c *Client) GetSensorFromSDR(ctx context.Context, sdr *types.SDR) (*types.Sensor, error) {
+	sensor, err := c.readSensorRecord(ctx, sdr)
 	if err != nil {
-		return nil, fmt.Errorf("GetSensorFromSDR failed, err: %w", err)
+		return nil, err
 	}
-
+	if sensor.ReadingError != nil {
+		return nil, sensor.ReadingError
+	}
 	return sensor, nil
 }
 
-// sdrToSensor converts a Sensor Data Record (SDR) to a Sensor struct.
-//
-// Requirements:
-//   - Only Full and Compact SDR records are supported
-//   - Returns error for other record types
-//
-// This function performs additional IPMI commands to fetch sensor-related values
-// that are not stored in the SDR record, including:
-//   - Current sensor readings
-//   - Threshold values
-//   - Event status
-//   - Hysteresis values
-//
-// The function handles both Full and Compact SDR record types, populating
-// the appropriate fields based on the record type.
-func (c *Client) sdrToSensor(ctx context.Context, sdr *types.SDR) (*types.Sensor, error) {
-	if sdr == nil {
-		return nil, fmt.Errorf("nil sdr parameter")
+func (c *Client) readSensorRecord(ctx context.Context, sdr *types.SDR) (*types.Sensor, error) {
+	meta, err := sdr.SensorMeta()
+	if err != nil {
+		return nil, err
 	}
+	return c.readSensor(ctx, meta)
+}
 
-	sensor := &types.Sensor{
-		SDRRecordType:    sdr.RecordHeader.RecordType,
-		HasAnalogReading: sdr.HasAnalogReading(),
+// Lookups and lists keep the SDR metadata even if one reading fails.
+func (c *Client) readSensor(ctx context.Context, meta types.SensorMeta) (*types.Sensor, error) {
+	reading, err := c.GetSensorReadingConverted(ctx, meta)
+	if err != nil && !recoverableSensorError(ctx, err) {
+		return nil, err
 	}
-
-	switch sdr.RecordHeader.RecordType {
-	case types.SDRRecordTypeFullSensor:
-		sensor.GeneratorID = sdr.Full.GeneratorID
-		sensor.Number = uint8(sdr.Full.SensorNumber)
-		sensor.Name = strings.TrimSpace(string(sdr.Full.IDStringBytes))
-		sensor.SensorUnit = sdr.Full.SensorUnit
-		sensor.SensorType = sdr.Full.SensorType
-		sensor.EventReadingType = sdr.Full.SensorEventReadingType
-		sensor.SensorInitialization = sdr.Full.SensorInitialization
-		sensor.SensorCapabilities = sdr.Full.SensorCapabilities
-		sensor.EntityID = sdr.Full.SensorEntityID
-		sensor.EntityInstance = sdr.Full.SensorEntityInstance
-
-		sensor.Threshold.LinearizationFunc = sdr.Full.LinearizationFunc
-		sensor.Threshold.ReadingFactors = sdr.Full.ReadingFactors
-		sensor.Threshold.Mask = sdr.Full.Mask.Threshold
-
-	case types.SDRRecordTypeCompactSensor:
-		sensor.GeneratorID = sdr.Compact.GeneratorID
-		sensor.Number = uint8(sdr.Compact.SensorNumber)
-		sensor.Name = strings.TrimSpace(string(sdr.Compact.IDStringBytes))
-		sensor.SensorUnit = sdr.Compact.SensorUnit
-		sensor.SensorType = sdr.Compact.SensorType
-		sensor.EventReadingType = sdr.Compact.SensorEventReadingType
-		sensor.SensorInitialization = sdr.Compact.SensorInitialization
-		sensor.SensorCapabilities = sdr.Compact.SensorCapabilities
-		sensor.EntityID = sdr.Compact.SensorEntityID
-		sensor.EntityInstance = sdr.Compact.SensorEntityInstance
-		sensor.Threshold.Mask = sdr.Compact.Mask.Threshold
-
-	default:
-		return nil, fmt.Errorf("only support Full or Compact SDR record type, input is %s", sdr.RecordHeader.RecordType)
+	sensor := &types.Sensor{SensorMeta: meta, SensorReading: reading, ReadingError: err}
+	if err := c.addSensorDetails(ctx, sensor); err != nil {
+		return nil, err
 	}
-
-	sensorOwner := uint8(sensor.GeneratorID.OwnerID())
-	sensorLUN := uint8(sensor.GeneratorID.LUN())
-	commandContext := &CommandContext{}
-	commandContext.
-		WithResponderAddr(sensorOwner).
-		WithResponderLUN(sensorLUN)
-
-	ctx = WithCommandContext(ctx, commandContext)
-	c.Debug("Set CommandContext:", commandContext)
-
-	// One sensor that cannot be read must not fail the whole list (as
-	// ipmitool's "sdr list" shows such a sensor as "no reading" and carries
-	// on): the sensor is returned with no valid reading, so its Status() is
-	// "N/A". A cancelled or expired context still stops the walk.
-	if err := c.fillSensorReading(ctx, sensor); err != nil {
-		if ctx.Err() != nil {
-			return nil, fmt.Errorf("fillSensorReading failed, err: %w", err)
-		}
-		c.Debugf("GetSensorReading for sensor %#02x failed, sensor left without a reading, err: %s", sensor.Number, err)
-		sensor.ReadingAvailable = false
-		return sensor, nil
-	}
-
-	// NotPresent is filled/set by fillSensorReading
-	if sensor.NotPresent {
-		c.Debug(fmt.Sprintf(":( Sensor [%s](%#02x) not present\n", sensor.Name, sensor.Number), "")
-		return sensor, nil
-	}
-
-	// ScanningDisabled is filled/set by fillSensorReading
-	if sensor.ScanningDisabled {
-		// Sensor scanning disabled, no need to continue
-		c.Debug(fmt.Sprintf(":( Sensor [%s](%#02x) scanning disabled\n", sensor.Name, sensor.Number), "")
-		return sensor, nil
-	}
-
-	// Likewise, the reading stands if the extra details cannot be read.
-	if !sensor.EventReadingType.IsThreshold() || !sensor.SensorUnit.IsAnalog() {
-		if err := c.fillSensorDiscrete(ctx, sensor); err != nil {
-			if ctx.Err() != nil {
-				return nil, fmt.Errorf("fillSensorDiscrete failed, err: %w", err)
-			}
-			c.Debugf("GetSensorEventStatus for sensor %#02x failed, err: %s", sensor.Number, err)
-		}
-	} else {
-		if err := c.fillSensorThreshold(ctx, sensor); err != nil {
-			if ctx.Err() != nil {
-				return nil, fmt.Errorf("fillSensorThreshold failed, err: %w", err)
-			}
-			c.Debugf("GetSensorThresholds for sensor %#02x failed, err: %s", sensor.Number, err)
-		}
-	}
-
 	return sensor, nil
 }
 
-func (c *Client) fillSensorReading(ctx context.Context, sensor *types.Sensor) error {
-	c.Debug("try to fill sensor reading for sensor", sensor.Number)
-
-	readingRes, err := c.GetSensorReading(ctx, sensor.Number)
-	c.Debug("GetSensorReading response", readingRes.Format())
-
-	if isErrOfCompletionCodes(err, uint8(types.CodeRequestedDataNotPresent)) {
-		c.Debugf("GetSensorReading for sensor %#02x failed, err: %s", sensor.Number, err)
-		sensor.NotPresent = true
+// Detail errors preserve the sample for both lists and individual queries.
+func (c *Client) addSensorDetails(ctx context.Context, sensor *types.Sensor) error {
+	if sensor.ReadingError != nil || sensor.NotPresent || sensor.ScanningDisabled {
 		return nil
 	}
-
-	if _canIgnoreSensorErr(err) != nil {
-		return fmt.Errorf("GetSensorReading for sensor %#02x failed, err: %w", sensor.Number, err)
-	}
-
-	sensor.Raw = readingRes.Reading
-	sensor.Value = sensor.ConvertReading(readingRes.Reading)
-
-	sensor.ScanningDisabled = readingRes.SensorScanningDisabled
-	sensor.ReadingAvailable = !readingRes.ReadingUnavailable
-	sensor.Threshold.ThresholdStatus = readingRes.ThresholdStatus()
-
-	sensor.Discrete.ActiveStates = readingRes.ActiveStates
-	sensor.Discrete.OptionalData1 = readingRes.OptionalData1
-	sensor.Discrete.OptionalData2 = readingRes.OptionalData2
-
-	return nil
-}
-
-// fillSensorDiscrete retrieves and fills extra sensor attributes for given discrete sensor.
-func (c *Client) fillSensorDiscrete(ctx context.Context, sensor *types.Sensor) error {
-	statusRes, err := c.GetSensorEventStatus(ctx, sensor.Number)
-	if _canIgnoreSensorErr(err) != nil {
-		return fmt.Errorf("GetSensorEventStatus for sensor %#02x failed, err: %w", sensor.Number, err)
-	}
-	sensor.OccurredEvents = statusRes.SensorEventFlag.TrueEvents()
-	return nil
-}
-
-// fillSensorThreshold retrieves and fills sensor attributes for given threshold sensor.
-func (c *Client) fillSensorThreshold(ctx context.Context, sensor *types.Sensor) error {
-	if sensor.SDRRecordType != types.SDRRecordTypeFullSensor {
+	// Without a raw sample there are no dynamic factors for threshold conversion.
+	if !sensor.ReadingAvailable && sensor.LinearizationFunc.IsNonLinear() {
 		return nil
 	}
-
-	// If Non Linear, should update the ReadingFactors
-	// see 36.2 Non-Linear Sensors
-	if sensor.Threshold.LinearizationFunc.IsNonLinear() {
-		factorsRes, err := c.GetSensorReadingFactors(ctx, sensor.Number, sensor.Raw)
-		if _canIgnoreSensorErr(err) != nil {
-			return fmt.Errorf("GetSensorReadingFactors for sensor %#02x failed, err: %w", sensor.Number, err)
+	if err := c.readSensorDetails(ctx, sensor); err != nil {
+		if !recoverableSensorError(ctx, err) {
+			return err
 		}
-		sensor.Threshold.ReadingFactors = factorsRes.ReadingFactors
+		c.Debugf("%s\n", err)
+		sensor.DetailError = err
 	}
-
-	thresholdRes, err := c.GetSensorThresholds(ctx, sensor.Number)
-	if _canIgnoreSensorErr(err) != nil {
-		return fmt.Errorf("GetSensorThresholds for sensor %#02x failed, err: %w", sensor.Number, err)
-	}
-	sensor.Threshold.Mask.UNR.Readable = thresholdRes.UNR_Readable
-	sensor.Threshold.Mask.UCR.Readable = thresholdRes.UCR_Readable
-	sensor.Threshold.Mask.UNC.Readable = thresholdRes.UNC_Readable
-	sensor.Threshold.Mask.LNR.Readable = thresholdRes.LNR_Readable
-	sensor.Threshold.Mask.LCR.Readable = thresholdRes.LCR_Readable
-	sensor.Threshold.Mask.LNC.Readable = thresholdRes.LNC_Readable
-	sensor.Threshold.LNC_Raw = thresholdRes.LNC_Raw
-	sensor.Threshold.LCR_Raw = thresholdRes.LCR_Raw
-	sensor.Threshold.LNR_Raw = thresholdRes.LNR_Raw
-	sensor.Threshold.UNC_Raw = thresholdRes.UNC_Raw
-	sensor.Threshold.UCR_Raw = thresholdRes.UCR_Raw
-	sensor.Threshold.UNR_Raw = thresholdRes.UNR_Raw
-	sensor.Threshold.LNC = sensor.ConvertReading(thresholdRes.LNC_Raw)
-	sensor.Threshold.LCR = sensor.ConvertReading(thresholdRes.LCR_Raw)
-	sensor.Threshold.LNR = sensor.ConvertReading(thresholdRes.LNR_Raw)
-	sensor.Threshold.UNC = sensor.ConvertReading(thresholdRes.UNC_Raw)
-	sensor.Threshold.UCR = sensor.ConvertReading(thresholdRes.UCR_Raw)
-	sensor.Threshold.UNR = sensor.ConvertReading(thresholdRes.UNR_Raw)
-
-	hysteresisRes, err := c.GetSensorHysteresis(ctx, sensor.Number)
-	if _canIgnoreSensorErr(err) != nil {
-		return fmt.Errorf("GetSensorHysteresis for sensor %#02x failed, err: %w", sensor.Number, err)
-	}
-	sensor.Threshold.PositiveHysteresisRaw = hysteresisRes.PositiveRaw
-	sensor.Threshold.NegativeHysteresisRaw = hysteresisRes.NegativeRaw
-	sensor.Threshold.PositiveHysteresis = sensor.ConvertSensorHysteresis(hysteresisRes.PositiveRaw)
-	sensor.Threshold.NegativeHysteresis = sensor.ConvertSensorHysteresis(hysteresisRes.NegativeRaw)
-
 	return nil
 }
 
-func _canIgnoreSensorErr(err error) error {
-	canIgnore := buildCanIgnoreFn(
-		// the following completion codes CAN be ignored,
-		// it normally means the sensor device does not exist or the sensor device does not recognize the IPMI command
-		uint8(types.CodeRequestedDataNotPresent),
-		uint8(types.CodeIllegalCommand),
-		uint8(types.CodeInvalidCommand),
-	)
-
-	return canIgnore(err)
+// Allow a single request timeout or sensor completion code. Transport and
+// session failures must propagate. CodeOK with an error means decoding failed.
+func recoverableSensorError(ctx context.Context, err error) bool {
+	if ctx.Err() != nil {
+		return false
+	}
+	if resp, ok := types.IsResponseError(err); ok {
+		return resp.CompletionCode() != types.CodeOK && resp.CompletionCode() != types.CodeInsufficientPrivilege
+	}
+	return IsRequestTimeout(err)
 }

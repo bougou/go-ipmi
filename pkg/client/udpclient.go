@@ -22,6 +22,13 @@ var udpReadTimeoutSeconds = 10
 // elapses without any inbound datagram for which the match callback returns true.
 var errNoDatagramMatched = errors.New("udp exchange: no datagram matched before deadline")
 
+// IsRequestTimeout reports a request timeout, including Open Interface
+// deadlines. Check ctx.Err() separately for caller cancellation or expiry.
+func IsRequestTimeout(err error) bool {
+	var netErr net.Error
+	return errors.Is(err, errNoDatagramMatched) || (errors.As(err, &netErr) && netErr.Timeout())
+}
+
 // UDPClient exposes some common methods for communicating with UDP target addr.
 type UDPClient struct {
 	// Target Host

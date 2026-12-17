@@ -335,6 +335,13 @@ func FormatSDRsStream_FRUWith(r render.Renderer, seq iter.Seq[*Result[SDR]]) err
 	return formatStream(r, seq, columns, sdrFRUToRow)
 }
 
+func formatSDRReading(status, format string, args ...any) string {
+	if status == SensorStatusNoSensor {
+		return SensorStatusNoSensor
+	}
+	return fmt.Sprintf(format, args...)
+}
+
 func sdrToRow(sdr *SDR, options ...any) map[string]string {
 
 	recordID := sdr.RecordHeader.RecordID
@@ -382,7 +389,7 @@ func sdrToRow(sdr *SDR, options ...any) map[string]string {
 		"Entity":           canonicalEntityString(entityID, entityInstance),
 		"SensorType":       sensorType.String(),
 		"EventReadingType": eventReadingType.String(),
-		"SensorValue":      fmt.Sprintf("%#.2f", sensorValue),
+		"SensorValue":      formatSDRReading(sensorStatus, "%.2f", sensorValue),
 		"SensorUnit":       sensorUnit.String(),
 		"SensorStatus":     sensorStatus,
 	}

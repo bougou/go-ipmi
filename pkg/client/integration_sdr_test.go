@@ -140,8 +140,39 @@ func TestGetSDRsSurvivesOneSensor(t *testing.T) {
 	if sdrs[1].Compact.SensorStatus != "N/A" || sdrs[2].Compact.SensorStatus != "N/A" {
 		t.Fatal("failed reads must have status N/A")
 	}
+	if !isErrOfCompletionCodes(sdrs[1].Compact.ReadingError, 0xff) || !IsRequestTimeout(sdrs[2].Compact.ReadingError) {
+		t.Fatal("enhanced records lost the completion code or timeout")
+	}
 	if sdrs[3].Full.SensorValue != 48 || sdrs[3].Full.SensorStatus != "ok" {
 		t.Fatal("missing enhanced Full reading")
+	}
+}
+
+func TestSDRLookupSamplesOnlyMatchingSensor(t *testing.T) {
+	c, reads := newSDRTestServer(t)
+	ctx := context.Background()
+	sdr, err := c.GetSDRBySensorID(ctx, sdrTestOK2)
+	if err != nil || sdr.Full.SensorValue != 48 || sdr.Full.SensorStatus != "ok" {
+		t.Fatalf("Full lookup: %v, error: %v", sdr, err)
+	}
+	sdr, err = c.GetSDRBySensorName(ctx, "S2")
+	if err != nil || sdr.Compact.SensorStatus != "N/A" {
+		t.Fatalf("Compact lookup: %v, error: %v", sdr, err)
+	}
+	sdr, err = c.GetSDRBySensorID(ctx, 5)
+	if err != nil || sdr.EventOnly == nil {
+		t.Fatalf("Event-Only lookup: %v, error: %v", sdr, err)
+	}
+	if _, err := c.GetSensorByID(ctx, 5); err == nil {
+		t.Error("expected an error for an Event-Only sensor")
+	}
+	if _, err := c.GetSensorByName(ctx, "missing"); err == nil {
+		t.Error("expected an error for a missing sensor")
+	}
+	for n, want := range []int32{0, 0, 1, 0, 1, 0} {
+		if got := reads[n].Load(); got != want {
+			t.Errorf("sensor %d: got %d reads, want %d", n, got, want)
+		}
 	}
 }
 
@@ -175,6 +206,12 @@ func TestSensorListsSampleEachSensorOnce(t *testing.T) {
 				}
 				if n := reads[num].Load(); n != 1 {
 					t.Errorf("sensor %d: %d reading requests, want 1", num, n)
+				}
+				if num == sdrTestCCError && !isErrOfCompletionCodes(s.ReadingError, 0xff) {
+					t.Errorf("missing completion code: %v", s.ReadingError)
+				}
+				if num == sdrTestSilent && !IsRequestTimeout(s.ReadingError) {
+					t.Errorf("missing timeout: %v", s.ReadingError)
 				}
 				if num == sdrTestCCError || num == sdrTestSilent {
 					if s.Status() != "N/A" || s.IsReadingValid() {
@@ -309,5 +346,101 @@ func TestAnySensorLists(t *testing.T) {
 				t.Errorf("empty OR filter returned %d sensors", len(sensors))
 			}
 		})
+	}
+}
+
+func TestSDRFilterBeforeReading(t *testing.T) {
+	c, reads := newSDRTestServer(t)
+	ctx := context.Background()
+	records, err := c.GetSDRs(ctx, types.SDRRecordTypeFRUDeviceLocator)
+	if err != nil || len(records) != 0 {
+		t.Fatalf("FRU list: %v, %v", records, err)
+	}
+	var ids []uint16
+	for result := range c.GetSDRsStream(ctx, types.SDRRecordTypeFullSensor) {
+		if result.Err != nil {
+			t.Fatal(result.Err)
+		}
+		ids = append(ids, result.Ok.RecordHeader.RecordID)
+	}
+	if !slices.Equal(ids, []uint16{4}) {
+		t.Fatalf("Full records: %v", ids)
+	}
+	for i, want := range []int32{0, 0, 0, 0, 1, 0} {
+		if got := reads[i].Load(); got != want {
+			t.Errorf("sensor %d: %d samples, want %d", i, got, want)
+		}
+	}
+}
+
+func TestSDRMaps(t *testing.T) {
+	c, reads := newSDRTestServer(t)
+	ctx := context.Background()
+	raw, err := c.GetSDRsMapRaw(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(raw[0x20]) != 4 || raw[0x20][1].SensorName() != "S1" || raw[0x20][4].Full.SensorStatus != "" {
+		t.Fatalf("unexpected metadata map: %v", raw)
+	}
+	for i := 1; i <= 5; i++ {
+		if reads[i].Load() != 0 {
+			t.Errorf("sampled sensor %d for metadata", i)
+		}
+	}
+	enhanced, err := c.GetSDRsMap(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if enhanced[0x20][1].Compact.SensorValue != 48 || enhanced[0x20][4].Full.SensorValue != 48 || !IsRequestTimeout(enhanced[0x20][3].Compact.ReadingError) {
+		t.Error("enhanced map lost readings or per-sensor errors")
+	}
+}
+
+func TestGetSensorMetadataSkipsSampling(t *testing.T) {
+	c, reads := newSDRTestServer(t)
+	metadata, err := c.GetSensorMetadata(context.Background())
+	if err != nil || len(metadata) != 4 {
+		t.Fatalf("discovery: %v, %v", metadata, err)
+	}
+	for i, meta := range metadata {
+		if meta.Number != uint8(i+1) || reads[i+1].Load() != 0 {
+			t.Errorf("record %d: number %d, reads %d", i, meta.Number, reads[i+1].Load())
+		}
+	}
+	if metadata[0].Name != "S1" || metadata[0].HasAnalogReading || !metadata[3].HasAnalogReading {
+		t.Error("incorrect Compact or Full metadata")
+	}
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	if _, err := c.GetSensorMetadata(ctx); !errors.Is(err, context.Canceled) {
+		t.Errorf("cancel: %v", err)
+	}
+}
+
+func TestGetSensorReadingConvertedSamplesOnlySelectedSensor(t *testing.T) {
+	c, reads := newSDRTestServer(t)
+	ctx := context.Background()
+	metadata, err := c.GetSensorMetadata(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	for _, meta := range metadata {
+		if meta.Number != sdrTestOK2 {
+			continue
+		}
+		reading, err := c.GetSensorReadingConverted(ctx, meta)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !reading.IsReadingValid() || reading.Value != 48 {
+			t.Fatalf("unexpected sample for %s: %+v", meta.Name, reading)
+		}
+	}
+	for number, want := range []int32{0, 0, 0, 0, 1, 0} {
+		if got := reads[number].Load(); got != want {
+			t.Errorf("sensor %d: got %d reads, want %d", number, got, want)
+		}
 	}
 }

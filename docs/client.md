@@ -82,6 +82,11 @@ Backends live in `pkg/open`: Linux talks to `/dev/ipmiN` via
 ioctl; Windows uses the Microsoft_IPMI WMI provider (COM by default, with a
 PowerShell fallback).
 
+On Windows, both WMI backends report a request timeout through
+`context.DeadlineExceeded`. Check `ctx.Err()` first to see whether the
+caller's context expired. If it's still active, a [sensor list](sensors.md#when-a-request-fails)
+can continue after one sensor times out.
+
 ### Linux architectures
 
 The Linux backend uses native kernel layouts: C `int` and `unsigned int` are
@@ -174,14 +179,19 @@ retain its dial goroutine; use a context-aware dialer when bounded cleanup is
 required. Custom request readers and datagram match callbacks must return
 promptly because they run synchronously.
 
-## Spec commands vs helpers
+## Reading sensors
 
-Specification commands are request/response pairs exposed as `Client` methods
-that call `Exchange` underneath.
+Use `GetSensorByID` or `GetSensorByName` for a single lookup. For repeated
+readings, reuse the metadata from `GetSensorMetadata` with
+`GetSensorReadingConverted`. [Compare the sensor APIs](sensors.md#choosing-a-sensor-api)
+or see [how to interpret a reading](sensors.md#raw-and-value).
 
-Some `ipmitool` subcommands map 1:1 onto a single IPMI command; others loop
-(`ipmitool sdr list` repeatedly calls `GetSDR`). Helpers such as `GetSDRs` and
-`GetSensors` are library conveniences, not single wire transactions. They are
-marked with `*` in [Commands](./commands.md).
+## IPMI commands and client helpers
 
-How to add a command: [Contributing](../CONTRIBUTING.md).
+A single method call can send several IPMI commands. For example,
+`GetSensors` reads the SDR repository, samples each sensor and requests
+details. If you already have a sensor number and want the raw response,
+`GetSensorReading` sends just one command.
+
+See [Commands](./commands.md) for the full list and [Contributing](../CONTRIBUTING.md)
+to add a command.

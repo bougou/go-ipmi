@@ -93,9 +93,9 @@ func NewCmdSELList() *cobra.Command {
 			var sdrsMap types.SDRMapBySensorNumber
 			var err error
 			if extended {
-				sdrsMap, err = client.GetSDRsMap(ctx)
+				sdrsMap, err = client.GetSDRsMapRaw(ctx)
 				if err != nil {
-					CheckErr(fmt.Errorf("GetSDRsMap failed, err: %w", err))
+					CheckErr(fmt.Errorf("GetSDRsMapRaw failed, err: %w", err))
 				}
 			}
 

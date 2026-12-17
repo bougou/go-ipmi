@@ -1,12 +1,13 @@
 # Commands
 
-IPMI specification commands are request/response pairs, exposed here as methods
-on `client.Client`.
+Most methods on `client.Client` correspond to one IPMI command. A `*`
+marks a helper that can combine several commands. For example, to produce
+a list like `ipmitool sdr list`, the client reads each record and then
+asks for the current value of each sensor.
 
-An `ipmitool` subcommand may map to one IPMI command or to a sequence of them
-(`ipmitool sdr list` loops `GetSDR`). Library helpers that are not single wire
-commands are marked with `*`. See [Contributing](../CONTRIBUTING.md) for how
-commands are structured in code.
+To see which of those requests you can skip, [compare the sensor and SDR
+methods](sensors.md). If you're adding a command to the library, see
+[Contributing](../CONTRIBUTING.md).
 
 ## IPM Device Global Commands
 
@@ -161,6 +162,9 @@ commands are structured in code.
 | SetSensorType                  | :white_check_mark: |                              |
 | GetSensorType                  | :white_check_mark: |                              |
 | SetSensorReadingAndEventStatus | :white_check_mark: |                              |
+| GetSensorMetadata (\*)         | :white_check_mark: |                              |
+| GetSensorReadingConverted (\*) | :white_check_mark: |                              |
+| GetSensorFromSDR (\*)          | :white_check_mark: |                              |
 | GetSensors (\*)                | :white_check_mark: | sensor list                  |
 | GetSensorsAny (\*)             | :white_check_mark: | sensor list                  |
 | GetSensorsStream (\*)          | :white_check_mark: | sensor list                  |
@@ -186,6 +190,12 @@ commands are structured in code.
 | GetSDRRepoAllocInfo     | :white_check_mark: | sdr info                     |
 | ReserveSDRRepo          |                    |                              |
 | GetSDR                  | :white_check_mark: |                              |
+| GetSDRHeader (\*)        | :white_check_mark: |                              |
+| GetSDRParsed (\*)        | :white_check_mark: |                              |
+| GetSDREnhanced (\*)      | :white_check_mark: |                              |
+| GetSDRsRaw (\*)          | :white_check_mark: |                              |
+| GetSDRsMap (\*)          | :white_check_mark: |                              |
+| GetSDRsMapRaw (\*)       | :white_check_mark: |                              |
 | GetSDRs (\*)            | :white_check_mark: |                              |
 | GetSDRsStream (\*)      | :white_check_mark: |                              |
 | GetSDRBySensorID (\*)   | :white_check_mark: |                              |

@@ -47,6 +47,9 @@ type SDRCompact struct {
 	// SensorStatus is not stored in SDR intrinsically, this field is set by `enhanceSDR`
 	SensorStatus string
 
+	// ReadingError retains a reading or required conversion factor error on an enhanced record.
+	ReadingError error `json:"-"`
+
 	// Sensor Record Sharing / Sensor Direction (v2.0§43.2 Table 43-2, bytes 24–25).
 	// Packed as a 2-byte bitfield; see packSensorRecordSharing.
 	SensorDirection                uint8 // [7:6] of byte 1: 00b=unspecified, 01b=input, 10b=output
@@ -84,7 +87,7 @@ func (compact *SDRCompact) String() string {
 		fmt.Sprintf("Generator ID           : %#04x (%s)\n", uint16(compact.GeneratorID), compact.GeneratorID.String()) +
 		fmt.Sprintf("Entity ID              : %d.%d (%s)\n", uint8(compact.SensorEntityID), uint8(compact.SensorEntityInstance), compact.SensorEntityID.String()) +
 		fmt.Sprintf("Sensor Type            : %s (%#02x) (%s)\n", compact.SensorType.String(), uint8(compact.SensorType), compact.SensorEventReadingType.SensorClass()) +
-		fmt.Sprintf("Sensor Reading         : %.3f %s\n", compact.SensorValue, compact.SensorUnit) +
+		"Sensor Reading         : " + formatSDRReading(compact.SensorStatus, "%.3f %s", compact.SensorValue, compact.SensorUnit) + "\n" +
 		fmt.Sprintf("Sensor Status          : %s\n", compact.SensorStatus) +
 		fmt.Sprintf("Sensor Initialization  :%s", "\n") +
 		fmt.Sprintf("  Settable             : %v\n", compact.SensorInitialization.Settable) +

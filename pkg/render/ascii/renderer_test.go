@@ -161,8 +161,8 @@ func TestSELListingColumnOrder(t *testing.T) {
 func TestSensorStreamKeepsUnitsOnReadingLine(t *testing.T) {
 	renderer := new(capturedStream)
 	sensors := []*types.Result[types.Sensor]{
-		{Ok: &types.Sensor{SDRRecordType: types.SDRRecordTypeFullSensor, Name: "CPU1 Temperature", SensorType: 1, EventReadingType: 1, SensorUnit: types.SensorUnit{BaseUnit: types.SensorUnitType_DegreesC}}},
-		{Ok: &types.Sensor{SDRRecordType: types.SDRRecordTypeFullSensor, Name: "+VCORE1", SensorType: 2, EventReadingType: 1, SensorUnit: types.SensorUnit{BaseUnit: types.SensorUnitType_Volts}}},
+		{Ok: &types.Sensor{SensorMeta: types.SensorMeta{SDRRecordType: types.SDRRecordTypeFullSensor, Name: "CPU1 Temperature", SensorType: 1, EventReadingType: 1, SensorUnit: types.SensorUnit{BaseUnit: types.SensorUnitType_DegreesC}}}},
+		{Ok: &types.Sensor{SensorMeta: types.SensorMeta{SDRRecordType: types.SDRRecordTypeFullSensor, Name: "+VCORE1", SensorType: 2, EventReadingType: 1, SensorUnit: types.SensorUnit{BaseUnit: types.SensorUnitType_Volts}}}},
 	}
 	if err := types.FormatSensorsStreamWith(renderer, false, slices.Values(sensors)); err != nil {
 		t.Fatal(err)

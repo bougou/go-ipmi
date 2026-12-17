@@ -315,7 +315,7 @@ func (c *WindowsConn) SendCommand(ctx context.Context, req *Request, timeout tim
 	case <-ctx.Done():
 		return nil, fmt.Errorf("WMI request canceled: %w", ctx.Err())
 	case <-timer.C:
-		return nil, fmt.Errorf("WMI request enqueue timed out after %s", timeout)
+		return nil, fmt.Errorf("WMI request enqueue timed out after %s: %w", timeout, context.DeadlineExceeded)
 	}
 
 	if !timer.Stop() {
@@ -336,7 +336,7 @@ func (c *WindowsConn) SendCommand(ctx context.Context, req *Request, timeout tim
 	case <-timer.C:
 		// Worker still busy. Caller gives up; the worker will deliver to the
 		// buffered reply channel when the WMI call returns.
-		return nil, fmt.Errorf("WMI Microsoft_IPMI::RequestResponse timed out after %s", timeout)
+		return nil, fmt.Errorf("WMI Microsoft_IPMI::RequestResponse timed out after %s: %w", timeout, context.DeadlineExceeded)
 	}
 }
 

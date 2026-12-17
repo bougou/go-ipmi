@@ -464,6 +464,9 @@ func (c *Client) SetSensorThresholds(ctx context.Context, request *sensor.SetSen
 	return
 }
 
+// GetSensorReading returns the raw reading and flags from the configured
+// target. Use GetSensorReadingConverted to address the sensor from its SDR
+// metadata and convert the reading to the sensor's units.
 func (c *Client) GetSensorReading(ctx context.Context, sensorNumber uint8) (response *sensor.GetSensorReadingResponse, err error) {
 	request := &sensor.GetSensorReadingRequest{
 		SensorNumber: sensorNumber,

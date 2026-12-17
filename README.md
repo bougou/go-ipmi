@@ -58,6 +58,9 @@ func main() {
 Interfaces, options, and helpers: [docs/client.md](./docs/client.md).
 Import path changes since `v0.8.x`: [docs/migration.md](./docs/migration.md).
 
+[Sensors and SDRs](./docs/sensors.md) explains how to choose a sensor API
+and convert raw readings to the sensor's units.
+
 ### Table output
 
 SDRs, event log entries, and sensor readings use ASCII-bordered tables by

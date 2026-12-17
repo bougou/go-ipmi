@@ -1,0 +1,20 @@
+Sensor ID             : CPU (0x07)
+ Generator ID         : 0x0020, Owner: 0x20, Channel: 0x00, LUN: 0x00
+ Entity ID            : 0.0 (unspecified)
+ Sensor Type          : Temperature (0x01) (threshold)
+ Sensor Number        : 0x07
+ Sensor Name          : CPU
+ Sensor Reading (raw) : 0
+ Sensor Value         : 0.000 degrees C
+ Sensor Status        : ok
+ Sensor Human String  : 0.000 degrees C
+ Lower Non-Recoverable : N/A
+ Lower Critical        : N/A
+ Lower Non-Critical    : N/A
+ Upper Non-Critical    : 80.000
+ Upper Critical        : N/A
+ Upper Non-Recoverable : N/A
+ Positive Hysteresis   : unspecified
+ Negative Hysteresis   : unspecified
+ Assertions Enabled    : unc+
+ Deassertions Enabled  : unc+

@@ -70,9 +70,9 @@ func TestSensorEventsStrings(t *testing.T) {
 }
 
 func TestSensorThresholdString(t *testing.T) {
-	s := &Sensor{EventReadingType: EventReadingTypeThreshold}
+	s := &Sensor{SensorMeta: SensorMeta{EventReadingType: EventReadingTypeThreshold}}
 
-	s.Threshold.Mask = Mask_Thresholds{
+	s.ThresholdMask = Mask_Thresholds{
 		LNR: Mask_Threshold{Readable: true},
 		LCR: Mask_Threshold{Readable: true},
 		LNC: Mask_Threshold{Readable: true},
@@ -81,17 +81,15 @@ func TestSensorThresholdString(t *testing.T) {
 		UNR: Mask_Threshold{Readable: true},
 	}
 
-	s.Threshold.LNC = 0
-	s.Threshold.LCR = 0
-	s.Threshold.LNR = 0
-	s.Threshold.UNC = 81
-	s.Threshold.UCR = 83
-	s.Threshold.UNR = 85
-
-	s.Threshold.PositiveHysteresisRaw = 1
-	s.Threshold.NegativeHysteresisRaw = 1
-	s.Threshold.PositiveHysteresis = 1.0
-	s.Threshold.NegativeHysteresis = 1.0
+	s.Thresholds = &SensorThresholds{
+		LNC: SensorThresholdValue{Available: true, Value: 0},
+		LCR: SensorThresholdValue{Available: true, Value: 0},
+		LNR: SensorThresholdValue{Available: true, Value: 0},
+		UNC: SensorThresholdValue{Available: true, Value: 81},
+		UCR: SensorThresholdValue{Available: true, Value: 83},
+		UNR: SensorThresholdValue{Available: true, Value: 85},
+	}
+	s.Hysteresis = &SensorHysteresis{PositiveRaw: 1, NegativeRaw: 1, Positive: 1, Negative: 1}
 
 	want := "" +
 		" Lower Non-Recoverable : 0.000\n" +
@@ -110,8 +108,21 @@ func TestSensorThresholdString(t *testing.T) {
 	}
 }
 
+func TestSensorThresholdRowUsesResponseMask(t *testing.T) {
+	s := &Sensor{SensorMeta: SensorMeta{EventReadingType: EventReadingTypeThreshold}}
+	s.ThresholdMask.UNC.Readable = true
+	if got := sensorToRow(s)["UCR"]; got != "N/A" {
+		t.Fatalf("UCR without a successful response = %s, want N/A", got)
+	}
+	s.Thresholds = &SensorThresholds{UCR: SensorThresholdValue{Available: true}}
+	row := sensorToRow(s)
+	if row["UNC"] != "N/A" || row["UCR"] != "0.000" {
+		t.Fatalf("UNC = %s, UCR = %s, want N/A and 0.000", row["UNC"], row["UCR"])
+	}
+}
+
 func TestSensorThresholdStringNonThreshold(t *testing.T) {
-	s := &Sensor{EventReadingType: EventReadingTypeSensorSpecific}
+	s := &Sensor{SensorMeta: SensorMeta{EventReadingType: EventReadingTypeSensorSpecific}}
 	if got := s.thresholdString(); got != "" {
 		t.Fatalf("thresholdString() for non-threshold sensor = %q, want empty", got)
 	}

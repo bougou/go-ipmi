@@ -4,10 +4,8 @@ import (
 	"bufio"
 	"bytes"
 	"context"
-	"errors"
 	"fmt"
 	"io"
-	"net"
 	"os"
 	"os/signal"
 
@@ -97,17 +95,12 @@ func (c *Client) sendSOLAck(ctx context.Context, request *types.SOLPayloadReques
 		return c.tryMatchSOLResponse(p, 0)
 	})
 	if err != nil {
-		if ctx.Err() == nil && (errors.Is(err, errNoDatagramMatched) || isNetTimeout(err)) {
+		if ctx.Err() == nil && IsRequestTimeout(err) {
 			return nil
 		}
 		return err
 	}
 	return c.ParseRmcpResponse(ctx, recv, request.Command(), response)
-}
-
-func isNetTimeout(err error) bool {
-	var netErr net.Error
-	return errors.As(err, &netErr) && netErr.Timeout()
 }
 
 // SOLActivate activates the SOL payload and runs an interactive session.

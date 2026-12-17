@@ -872,90 +872,35 @@ func ConvertSensorTolerance(raw uint8, analogDataFormat SensorAnalogUnitFormat, 
 	return linearizationFunc.Apply(y)
 }
 
-// Sensor holds all attribute of a sensor.
+// Sensor combines a static definition, one sample and optional details.
+// A nil detail means the corresponding request was skipped or failed.
 type Sensor struct {
-	GeneratorID GeneratorID
+	SensorMeta
+	SensorReading
 
-	Number uint8
-	Name   string
+	Thresholds *SensorThresholds
+	Hysteresis *SensorHysteresis
+	Events     *SensorEventStatus
 
-	SDRRecordType    SDRRecordType
-	HasAnalogReading bool
-
-	SensorType           SensorType
-	EventReadingType     EventReadingType
-	SensorUnit           SensorUnit
-	SensorInitialization SensorInitialization
-	SensorCapabilities   SensorCapabilities
-
-	EntityID       EntityID
-	EntityInstance EntityInstance
-
-	NotPresent       bool // update by GetSensorReading (CodeRequestedDataNotPresent)
-	ScanningDisabled bool // update by GetSensorReadingResponse
-	ReadingAvailable bool // update by GetSensorReadingResponse
-
-	// Raw reading value before conversion
-	Raw uint8
-	// reading value after conversion
-	Value float64
-
-	Threshold struct {
-		Mask Mask_Thresholds
-
-		// Threshold Status, updated by GetSensorReadingResponse.ThresholdStatus()
-		ThresholdStatus SensorThresholdStatus
-
-		// Only Full SDR
-		LinearizationFunc LinearizationFunc
-
-		ReadingFactors
-
-		LNC_Raw uint8
-		LCR_Raw uint8
-		LNR_Raw uint8
-		UNC_Raw uint8
-		UCR_Raw uint8
-		UNR_Raw uint8
-
-		LNC float64
-		LCR float64
-		LNR float64
-		UNC float64
-		UCR float64
-		UNR float64
-
-		PositiveHysteresisRaw uint8
-		NegativeHysteresisRaw uint8
-
-		PositiveHysteresis float64
-		NegativeHysteresis float64
-	}
-
-	Discrete struct {
-		Mask         Mask_Discrete
-		ActiveStates Mask_DiscreteEvent
-
-		// filled by GetSensorReadingResponse
-		OptionalData1 uint8
-		OptionalData2 uint8
-	}
-
-	OccurredEvents []SensorEvent
+	// ReadingError retains a sampling failure in a lookup or list. An absent sensor or
+	// a reading flagged unavailable by the BMC has no error.
+	ReadingError error `json:"-"`
+	// DetailError retains an optional request failure without losing the sample.
+	DetailError error `json:"-"`
 }
 
 func (s *Sensor) String() string {
 	sensorReadingRawStr := fmt.Sprintf("%d", s.Raw)
 	sensorReadingValueStr := fmt.Sprintf("%.3f %s", s.Value, s.SensorUnit)
-
-	if s.NotPresent {
-		sensorReadingRawStr = "No Reading (Not Present)"
-		sensorReadingValueStr = "No Reading (Not Present)"
-	}
-
-	if s.ScanningDisabled {
-		sensorReadingRawStr = "No Reading (Scanning Disabled)"
-		sensorReadingValueStr = "No Reading (Scanning Disabled)"
+	if !s.IsReadingValid() {
+		reason := SensorStatusNoSensor
+		switch {
+		case s.NotPresent:
+			reason = "No Reading (Not Present)"
+		case s.ScanningDisabled:
+			reason = "No Reading (Scanning Disabled)"
+		}
+		sensorReadingRawStr, sensorReadingValueStr = reason, reason
 	}
 
 	return "" +
@@ -980,6 +925,11 @@ func (s *Sensor) thresholdString() string {
 		return ""
 	}
 
+	var h SensorHysteresis
+	if s.Hysteresis != nil {
+		h = *s.Hysteresis
+	}
+
 	return "" +
 		fmt.Sprintf(" Lower Non-Recoverable : %s\n", s.ThresholdStr(SensorThresholdType_LNR)) +
 		fmt.Sprintf(" Lower Critical        : %s\n", s.ThresholdStr(SensorThresholdType_LCR)) +
@@ -987,8 +937,8 @@ func (s *Sensor) thresholdString() string {
 		fmt.Sprintf(" Upper Non-Critical    : %s\n", s.ThresholdStr(SensorThresholdType_UNC)) +
 		fmt.Sprintf(" Upper Critical        : %s\n", s.ThresholdStr(SensorThresholdType_UCR)) +
 		fmt.Sprintf(" Upper Non-Recoverable : %s\n", s.ThresholdStr(SensorThresholdType_UNR)) +
-		fmt.Sprintf(" Positive Hysteresis   : %s\n", s.hysteresisValueStr(s.Threshold.PositiveHysteresisRaw, s.Threshold.PositiveHysteresis)) +
-		fmt.Sprintf(" Negative Hysteresis   : %s\n", s.hysteresisValueStr(s.Threshold.NegativeHysteresisRaw, s.Threshold.NegativeHysteresis)) +
+		fmt.Sprintf(" Positive Hysteresis   : %s\n", s.hysteresisValueStr(h.PositiveRaw, h.Positive)) +
+		fmt.Sprintf(" Negative Hysteresis   : %s\n", s.hysteresisValueStr(h.NegativeRaw, h.Negative)) +
 		fmt.Sprintf(" Assertions Enabled    : %s\n", strings.Join(s.SupportedThresholdEvents().FilterAssert().Strings(), " ")) +
 		fmt.Sprintf(" Deassertions Enabled  : %s\n", strings.Join(s.SupportedThresholdEvents().FilterDeassert().Strings(), " "))
 }
@@ -996,7 +946,7 @@ func (s *Sensor) thresholdString() string {
 // SupportedThresholdEvents returns the threshold assertion and deassertion
 // events enabled for this sensor.
 func (s *Sensor) SupportedThresholdEvents() SensorEvents {
-	mask := Mask{Threshold: s.Threshold.Mask}
+	mask := Mask{Threshold: s.ThresholdMask}
 	return mask.SupportedThresholdEvents()
 }
 
@@ -1122,26 +1072,14 @@ func FormatSensorsStreamWith(r render.Renderer, extended bool, seq iter.Seq[*Res
 	return formatStream(r, seq, columns, sensorToRow)
 }
 
-// IsThreshold returns whether the sensor is threshold sensor class or not.
-func (sensor *Sensor) IsThreshold() bool {
-	return sensor.EventReadingType.IsThreshold()
-}
-
-func (sensor *Sensor) IsReadingValid() bool {
-	return sensor.ReadingAvailable
-}
-
 func (sensor *Sensor) IsThresholdAndReadingValid() bool {
 	return sensor.IsThreshold() && sensor.IsReadingValid()
 }
 
-func (sensor *Sensor) IsThresholdReadable(thresholdType SensorThresholdType) bool {
-	if !sensor.IsThreshold() {
-		return false
-	}
-
-	mask := sensor.Threshold.Mask
-	return mask.IsThresholdReadable(thresholdType)
+// IsThresholdValueAvailable reports whether the BMC supplied this threshold.
+func (sensor *Sensor) IsThresholdValueAvailable(typ SensorThresholdType) bool {
+	_, ok := sensor.Thresholds.Get(typ)
+	return sensor.IsThreshold() && ok
 }
 
 // ConvertReading converts raw discrete-sensor reading or raw threshold-sensor value to real value in the desired units for the sensor.
@@ -1149,107 +1087,55 @@ func (sensor *Sensor) IsThresholdReadable(thresholdType SensorThresholdType) boo
 // This function can also be applied on raw threshold setting (UNR,UCR,UNC,LNC,LCR,LNR) values.
 func (sensor *Sensor) ConvertReading(raw uint8) float64 {
 	if sensor.HasAnalogReading {
-		return ConvertReading(raw, sensor.SensorUnit.AnalogDataFormat, sensor.Threshold.ReadingFactors, sensor.Threshold.LinearizationFunc)
+		return ConvertReading(raw, sensor.SensorUnit.AnalogDataFormat, sensor.ReadingFactors, sensor.LinearizationFunc)
 	}
 	return float64(raw)
 }
 
 func (sensor *Sensor) ConvertSensorHysteresis(raw uint8) float64 {
 	if sensor.HasAnalogReading {
-		return ConvertSensorHysteresis(raw, sensor.SensorUnit.AnalogDataFormat, sensor.Threshold.ReadingFactors, sensor.Threshold.LinearizationFunc)
+		return ConvertSensorHysteresis(raw, sensor.SensorUnit.AnalogDataFormat, sensor.ReadingFactors, sensor.LinearizationFunc)
 	}
 	return float64(raw)
 }
 
 func (sensor *Sensor) ConvertSensorTolerance(raw uint8) float64 {
 	if sensor.HasAnalogReading {
-		return ConvertSensorTolerance(raw, sensor.SensorUnit.AnalogDataFormat, sensor.Threshold.ReadingFactors, sensor.Threshold.LinearizationFunc)
+		return ConvertSensorTolerance(raw, sensor.SensorUnit.AnalogDataFormat, sensor.ReadingFactors, sensor.LinearizationFunc)
 	}
 	return float64(raw)
 }
 
-// SensorThreshold return SensorThreshold for a specified threshold type.
+// SensorThreshold returns the SDR mask and the raw value from the BMC.
+// Check IsThresholdValueAvailable before using Raw.
 func (sensor *Sensor) SensorThreshold(thresholdType SensorThresholdType) SensorThreshold {
+	v, _ := sensor.Thresholds.Get(thresholdType)
+	t := SensorThreshold{Type: thresholdType, Raw: v.Raw}
 	switch thresholdType {
-	case SensorThresholdType_LNR:
-		return SensorThreshold{
-			Type: thresholdType,
-			Mask: sensor.Threshold.Mask.LNR,
-			Raw:  sensor.Threshold.LNR_Raw,
-		}
-
-	case SensorThresholdType_LCR:
-		return SensorThreshold{
-			Type: thresholdType,
-			Mask: sensor.Threshold.Mask.LCR,
-			Raw:  sensor.Threshold.LCR_Raw,
-		}
-
 	case SensorThresholdType_LNC:
-		return SensorThreshold{
-			Type: thresholdType,
-			Mask: sensor.Threshold.Mask.LNC,
-			Raw:  sensor.Threshold.LNC_Raw,
-		}
-
+		t.Mask = sensor.ThresholdMask.LNC
+	case SensorThresholdType_LCR:
+		t.Mask = sensor.ThresholdMask.LCR
+	case SensorThresholdType_LNR:
+		t.Mask = sensor.ThresholdMask.LNR
 	case SensorThresholdType_UNC:
-		return SensorThreshold{
-			Type: thresholdType,
-			Mask: sensor.Threshold.Mask.UNC,
-			Raw:  sensor.Threshold.UNC_Raw,
-		}
-
+		t.Mask = sensor.ThresholdMask.UNC
 	case SensorThresholdType_UCR:
-		return SensorThreshold{
-			Type: thresholdType,
-			Mask: sensor.Threshold.Mask.UCR,
-			Raw:  sensor.Threshold.UCR_Raw,
-		}
-
+		t.Mask = sensor.ThresholdMask.UCR
 	case SensorThresholdType_UNR:
-		return SensorThreshold{
-			Type: thresholdType,
-			Mask: sensor.Threshold.Mask.UNR,
-			Raw:  sensor.Threshold.UNR_Raw,
-		}
+		t.Mask = sensor.ThresholdMask.UNR
 	}
-
-	return SensorThreshold{
-		Type: thresholdType,
-	}
+	return t
 }
+
 func (sensor *Sensor) Status() string {
-	if sensor.NotPresent {
-		return "N/A"
-	}
-
-	if sensor.ScanningDisabled {
-		return "N/A"
-	}
-
-	if !sensor.IsReadingValid() {
-		return "N/A"
-	}
-
-	if sensor.IsThreshold() {
-		return string(sensor.Threshold.ThresholdStatus)
-	}
-
-	return fmt.Sprintf("0x%02x%02x", sensor.Discrete.OptionalData1, sensor.Discrete.OptionalData2)
+	return sensor.SensorReading.StatusFor(sensor.SensorMeta)
 }
 
 // HumanStr returns the human-readable string of the sensor.
 func (sensor *Sensor) HumanStr() string {
-	if sensor.NotPresent {
-		return "N/A"
-	}
-
-	if sensor.ScanningDisabled {
-		return "N/A"
-	}
-
 	if !sensor.IsReadingValid() {
-		return "N/A"
+		return SensorStatusNoSensor
 	}
 
 	if sensor.IsThreshold() {
@@ -1262,16 +1148,8 @@ func (sensor *Sensor) HumanStr() string {
 // ReadingStr returns the reading value of the sensor.
 // The reading value is converted and aligned with the sensor unit, but the unit is not included in the string.
 func (sensor *Sensor) ReadingStr() string {
-	if sensor.NotPresent {
-		return "N/A"
-	}
-
-	if sensor.ScanningDisabled {
-		return "N/A"
-	}
-
 	if !sensor.IsReadingValid() {
-		return "N/A"
+		return SensorStatusNoSensor
 	}
 
 	if sensor.IsThreshold() {
@@ -1282,27 +1160,11 @@ func (sensor *Sensor) ReadingStr() string {
 }
 
 func (sensor *Sensor) ThresholdStr(thresholdType SensorThresholdType) string {
-	if !sensor.IsThresholdReadable(thresholdType) {
+	v, ok := sensor.Thresholds.Get(thresholdType)
+	if !sensor.IsThreshold() || !ok {
 		return "N/A"
 	}
-
-	var value float64
-	switch thresholdType {
-	case SensorThresholdType_LCR:
-		value = sensor.Threshold.LCR
-	case SensorThresholdType_LNR:
-		value = sensor.Threshold.LNR
-	case SensorThresholdType_LNC:
-		value = sensor.Threshold.LNC
-	case SensorThresholdType_UCR:
-		value = sensor.Threshold.UCR
-	case SensorThresholdType_UNC:
-		value = sensor.Threshold.UNC
-	case SensorThresholdType_UNR:
-		value = sensor.Threshold.UNR
-	}
-
-	return fmt.Sprintf("%.3f", value)
+	return fmt.Sprintf("%.3f", v.Value)
 }
 
 func (sensor *Sensor) HysteresisStr(raw uint8) string {
@@ -1337,7 +1199,7 @@ func (sensor *Sensor) DiscreteActiveEvents() []uint8 {
 		return []uint8{}
 	}
 
-	return sensor.Discrete.ActiveStates.TrueEvents()
+	return sensor.ActiveStates.TrueEvents()
 }
 
 func (sensor *Sensor) DiscreteActiveEventsString() []string {

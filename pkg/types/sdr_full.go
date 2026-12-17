@@ -56,6 +56,9 @@ type SDRFull struct {
 	// Note, SensorStatus is not stored in SDR intrinsically, this field is set by `enhanceSDR`
 	SensorStatus string
 
+	// ReadingError retains a reading or required conversion factor error on an enhanced record.
+	ReadingError error `json:"-"`
+
 	EntityInstanceSharing uint8
 
 	// see: 36.3 Sensor Reading Conversion Formula
@@ -290,7 +293,7 @@ func (full *SDRFull) String() string {
 		fmt.Sprintf("Generator ID           : %#04x (%s)\n", uint16(full.GeneratorID), full.GeneratorID.String()) +
 		fmt.Sprintf("Entity ID              : %d.%d (%s)\n", uint8(full.SensorEntityID), uint8(full.SensorEntityInstance), full.SensorEntityID.String()) +
 		fmt.Sprintf("Sensor Type            : %s (%#02x) (%s)\n", full.SensorType.String(), uint8(full.SensorType), full.SensorEventReadingType.SensorClass()) +
-		fmt.Sprintf("Sensor Reading         : %.4f (+/- %d) %s\n", full.SensorValue, full.ReadingFactors.Tolerance, full.SensorUnit) +
+		"Sensor Reading         : " + formatSDRReading(full.SensorStatus, "%.4f (+/- %d) %s", full.SensorValue, full.ReadingFactors.Tolerance, full.SensorUnit) + "\n" +
 		fmt.Sprintf("Sensor Status          : %s\n", full.SensorStatus) +
 		fmt.Sprintf("Sensor Initialization  :%s", "\n") +
 		fmt.Sprintf("  Settable             : %v\n", full.SensorInitialization.Settable) +
