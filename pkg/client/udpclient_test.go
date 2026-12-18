@@ -478,8 +478,8 @@ func TestUDPStopRecvLoopUnderSteadyTraffic(t *testing.T) {
 	}
 	// Learn the client address from one datagram, then send to it more
 	// often than the receive loop's read tick.
-	if _, err := c.Exchange(context.Background(), strings.NewReader("hello")); err == nil {
-		t.Fatal("Exchange got a reply from a silent peer")
+	if err := c.Send(context.Background(), strings.NewReader("hello")); err != nil {
+		t.Fatal(err)
 	}
 	buf := make([]byte, 64)
 	_ = peer.SetReadDeadline(time.Now().Add(time.Second))
