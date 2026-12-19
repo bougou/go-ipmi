@@ -381,6 +381,14 @@ func (f *FakeConsoleConn) SendBreak(_ context.Context) error {
 	return nil
 }
 
+// BreakCount returns how many serial breaks the console received. Safe for
+// concurrent use with a running SOL session, unlike direct Breaks reads.
+func (f *FakeConsoleConn) BreakCount() int {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	return f.Breaks
+}
+
 // FeedRX appends bytes to the pending console output, as if the system had
 // written them to its serial port. Safe for concurrent use with a running
 // SOL session, unlike direct RX mutation.
