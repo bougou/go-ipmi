@@ -1,6 +1,6 @@
 PRIVATE ENTERPRISE NUMBERS
 
-(last updated 2026-11-05)
+(last updated 2026-12-31)
 
 SMI Network Management Private Enterprise Codes:
 
@@ -391,8 +391,8 @@ Decimal
       ---none---
 94
   Nokia
-    Petri Piira
-      petri.piira&nokia.com
+    Pankajkumar Pradhan
+      pankajkumar.pradhan&nokia.com
 95
   Rockwell Automation, Inc. (formerly 'Allen-Bradley Company')
     Amir S. Ansari
@@ -415,8 +415,8 @@ Decimal
       case&SNMP.COM
 100
   Ohio State University
-    Shamim Ahmed
-      ahmed&nisca.ircc.ohio-state.edu
+    Office of Technology and Digital Innovation
+      cio-ad-support&osu.edu
 101
   Ultra Network Technologies Julie
     Dmytryk
@@ -2067,8 +2067,8 @@ Decimal
       sr&teculx.tecsiel.it
 513
   Bayerische Motoren Werke (BMW) AG
-    Ronny Ehrlich
-      Ronny.Ehrlich&bmwgroup.com
+    Michael Vogel
+      Michael.M.Vogel&bmwgroup.com
 514
   CNET Technologies
     Nelson Su
@@ -14584,7 +14584,7 @@ Decimal
 3642
   CryptoConsult
     Ulrich Latzenhofer
-      latz&crypto.at
+      ulrich.latzenhofer&gmail.com
 3643
   DIRTSA
     Omar
@@ -17819,8 +17819,8 @@ Decimal
       Fichtl&ic-consult.de
 4451
   MORION
-    Nikolai Korelin
-      support&pi.ccl.ru
+    Marat Batullin
+      batullinmr&morion.ru
 4452
   Telenor 4tel
     Jan Ivar Nymo
@@ -18115,8 +18115,8 @@ Decimal
       douga&storagesoft.com
 4525
   Micron Technology, Inc.
-    Robert Clayton
-      rclayton&micron.com
+    William S. Audette
+      WAudette&micron.com
 4526
   Netgear
     Michael Shields
@@ -34979,8 +34979,8 @@ Decimal
       adrianc&komnetworks.com
 8741
   SonicWALL, Inc.
-    Susan Yan
-      susany&sonicwall.com
+    John Padilla
+      oid-admin&sonicwall.com
 8742
   Alphion
     Murali Sampath
@@ -40382,9 +40382,9 @@ Decimal
     Xu Tian
       xutian&mail.transfar.com
 10092
-  Unassigned
-    ---none---
-      (Removed 2002-05-02)
+  Farhikhtegan
+    Rasa Parvini Oskuei
+      rnd&fartechco.ir
 10093
   unamite GmbH
     Andreas Roedl
@@ -40706,7 +40706,7 @@ Decimal
     Chris Coleman
       ccoleman&tbs.com.au
 10173
-  Texil
+  ians(dot)net
     Ian McNish
       ian&ians.net
 10174
@@ -42766,9 +42766,9 @@ Decimal
     Michael Klatt
       iana&olympus.net
 10688
-  Unassigned
-    ---none---
-      (Removed 2002-06-18)
+  Datis Pars
+    Rasa Parvini Oskuei
+      rnd&datispars.tech
 10689
   Ahaza Systems
     Tom Jackson
@@ -53382,9 +53382,9 @@ Decimal
     Ted garrett
       ted.garrett&tedgarrett.com
 13342
-  Unassigned
-    Removed 2002-10-07
-      ---none---
+  Elveo Mobile
+    Peter McCann
+      peter.mccann&elveo.com
 13343
   Networking Laboratory of DMIS, BUTE
     Csaba TÓTH
@@ -62410,9 +62410,9 @@ Decimal
     Brian Thornton
       brian&comprotech.com
 15599
-  Groom Lake Laboratories
+  KeySupport LLC
     Todd E. Johnson
-      tejohnson&groomlakelabs.com
+      todd&keysupport.net
 15600
   Xeta Technologies
     James Middleton
@@ -82242,9 +82242,9 @@ Decimal
     Damon Massey
       masseyd&hastings-ent.com
 20557
-  NOFware, Ltd.
+  McGuire Scientific Services, LLC
     Dave McGuire
-      mcguire&neurotica.com
+      mcguire&mcguirescientificservices.com
 20558
   University College of Oslo. Faculty of Engineering
     Kyrre Begnum
@@ -87467,8 +87467,8 @@ Decimal
       hennion&alcasat.net
 21863
   INFOTEL
-    Patrick Allouche
-      patrick.allouche&infotel.com
+    François PREVOT
+      rssi&infotel.com
 21864
   ibte
     Gerhard Thimm
@@ -100491,8 +100491,8 @@ Decimal
       ibalk&intermedia.net
 25119
   Adder Technology Limited
-    Ian Miller
-      iana-reg&adder.com
+    Mark Kennedy
+      compliance&adder.com
 25120
   SAGUAPAC
     Andres J. Mendez G.
@@ -102899,8 +102899,8 @@ Decimal
       ldap-admin&ikoffice.de
 25721
   Linwave Technology
-    Dave Bell
-      dave.bell&linwave.co.uk
+    Marcus Jones
+      marcus.jones&linwave.alaris.tech
 25722
   Integrated Financial Arrangements plc
     Mr Alex Crow
@@ -104427,8 +104427,8 @@ Decimal
       beckert&advance.net
 26103
   WOBCOM GmbH
-    Sven Holz
-      sven.holz&wobcom.de
+    Paul Klassen
+      Paul.Klassen&wobcom.de
 26104
   bellwin information Co.,LTD
     juiwenliang
@@ -105079,8 +105079,8 @@ Decimal
       jwilson&cs.utsa.edu
 26266
   LITE-ON TECHNOLOGY CORP.
-    Steve Kao
-      Steve.Kao&liteon.com
+    Chester Cheng
+      chester.cheng&liteon.com
 26267
   Kodiak Networks India Pvt. Ltd
     Pankaj Kumar Roy
@@ -105127,8 +105127,8 @@ Decimal
       noc&vsu.ru
 26278
   Zarafa
-    Steve Hardy
-      info&zarafa.com
+    Simon Eisenmann
+      s.eisenmann&kopano.com
 26279
   Envision Technology Partners, Inc.
     Ray Seggelke
@@ -113847,8 +113847,8 @@ Decimal
       m.bessey&ntta.com
 28458
   Nokia Networks (formerly 'Nokia Siemens Networks')
-    Petri Piira
-      petri.piira&nokia.com
+    Pankajkumar Pradhan
+      pankajkumar.pradhan&nokia.com
 28459
   Rogue Engineering Inc.
     Tim Kirk or Mark Walsh
@@ -116687,8 +116687,8 @@ Decimal
       stefan.zobel&lycos.de
 29168
   T-Mobile International
-    Stefan Ponge
-      stefan.ponge&t-mobile.de
+    Contact removed 2026-12-17
+      ---none---
 29169
   LLC "Astelit"
     Valentyn Shapoval
@@ -124351,8 +124351,8 @@ Decimal
       schaus&alte-leipziger.de
 31084
   TechSAT GmbH
-    Armin Gruner
-      ag&techsat.com
+    Ottmar Bauer
+      obauer&techsat.com
 31085
   Greyware Automation Products, Inc.
     SNMP Support Group
@@ -125386,9 +125386,9 @@ Decimal
     Anton Voeykov
       it&s-terra.ru
 31343
-  Festo AG & Co. KG
-    Matthias Daum
-      rmd&festo.de
+  Festo SE & Co. KG
+    Holger Coolhaas van der Woude
+      holger.coolhaasvanderwoude&festo.com
 31344
   Tripadvisor
     Sean Hart
@@ -134195,8 +134195,8 @@ Decimal
       mark_gogel&troweprice.com
 33545
   Entelec Control Systems
-    Kris Daniels
-      kris.daniels&entelec.be
+    Administration
+      administratie&entelec.be
 33546
   Axiros GmbH
     Natalia Vaisberg
@@ -135066,9 +135066,9 @@ Decimal
     Maurizio Garabunato
       m.garabunato&gds.com
 33763
-  AD Holdings plc
-    Chris Blood
-      adh.snmp&googlemail.com
+  NetVu Ltd
+    Mike Newton
+      mnewton&netvu.co.uk
 33764
   I-bridge B.V.
     Luis Santos
@@ -137319,8 +137319,8 @@ Decimal
       hyoung&investec.co.za
 34326
   Nokia
-    Petri Piira
-      petri.piira&nokia.com
+    Pankajkumar Pradhan
+      pankajkumar.pradhan&nokia.com
 34327
   Farmacia Valentini
     Pablo Juan Valentini
@@ -139603,8 +139603,8 @@ Decimal
       admin&gorillalogic.com
 34897
   Centro Brasileiro de Pesquisas Fisicas
-    Marita Maestrelli
-      marita&cbpf.br
+    Paulo Jose Russano
+      paulojrussano&cbpf.br
 34898
   CESEC-SFF
     lirui
@@ -141154,9 +141154,9 @@ Decimal
     Kim,Kihyeon
       kihyeon.kim&gmail.com
 35285
-  Ministry of Administration and Interior - General Directorate for IT & C
-    Marian Augustin Răducu
-      marian.raducu&mai.gov.ro
+  MINISTRY OF INTERNAL AFFAIRS - General Directorate for Communications and Information Technology (DGCTI)
+    Iulian Drăgulin
+      contact.dgcti&mai.gov.ro
 35286
   Johanniter-Unfall-Hilfe e. V. - Landesverband Baden-Wuerttemberg
     Dr. Robert Formanek
@@ -143959,8 +143959,8 @@ Decimal
       k.murugavel&smcns.net
 35986
   KALKITECH
-    Tomy Devasia
-      tomy&kalkitech.com
+    Sushil Cherian
+      sysadmin&kalkitech.com
 35987
   Sangoma Technologies
     Duncan Patterson
@@ -153798,9 +153798,9 @@ Decimal
     Trevor Seward
       trevorse&vmc.com
 38446
-  Enlogic Systems, LLC
-    Joel Greene
-      joel.greene&enlogic.com
+  nVent Electric PLC
+    Nicholas Grahek
+      Nicholas.Grahek&nvent.com
 38447
   Ing. Viliam Oršula - iElectro
     Viliam Oršula
@@ -154427,8 +154427,8 @@ Decimal
       rohit.sharma&sandc.com
 38603
   Applied Systems Engineering,  Inc.
-    Robert Krebsbach
-      bobk&ase-systems.com
+    Prasanth Gopalakrishnan
+      prasanthg&ase-systems.com
 38604
   In And Out Cologne
     Nils Doormann
@@ -160598,8 +160598,8 @@ Decimal
     Clemens Czepe
       office&stryme.com
 40146
-  Ascent Communication Technology
-    Vincent Nguyen
+  Ascent Communication Technology Ltd
+    Fred Yang
       support&ascentcomtec.com
 40147
   IT-Technology GmbH
@@ -176978,7 +176978,7 @@ Decimal
     Alessandro Avagliano
       alessandro.avagliano&rocket-internet.de
 44241
-  LotusCom Inc.
+  Lotus Communication Systems Inc.
     Houman Sadeghi Kaji
       h.sadeghikaji&lotuscomsys.com
 44242
@@ -180810,9 +180810,9 @@ Decimal
     Arthur Quintalino
       aquintalino&wlninc.com
 45199
-  Lite-On Power System Solutions
-    Jing Shao
-      jing.shao&liteon.com
+  LITEON Power System Solutions
+    Chester Cheng
+      chester.cheng&liteon.com
 45200
   Reserve Bank Of Australia
     Ronnie Sidhu
@@ -188550,9 +188550,9 @@ Decimal
     Derek Knutsen
       dknutsen&researchcapitalgroup.com
 47134
-  FROG CELLSAT LIMITED
+  FROG INNOVATIONS LIMITED
     TARUN SHARMA
-      tarun&frogcellsat.com
+      rajneesh&frogcellsat.com
 47135
   MotionLED Technology Ltd.
     Wilfred Wong
@@ -190942,9 +190942,9 @@ Decimal
     Richard Braunagel
       braunagelr&leidos.com
 47732
-  Kopano B.V.
-    Michael Kromer
-      mike&zarafa.com
+  Kopano
+    Simon Eisenmann
+      s.eisenmann&kopano.com
 47733
   Beijing Lehe Innovation Information Technology Co.,Ltd.
     chongli wei
@@ -193758,7 +193758,7 @@ Decimal
     Alan Song
       songrr&leihua.com
 48436
-  Siemens Energy AG - Transmission
+  Omterra Global GmbH & Co.KG
     Jochen Schaefer
       jochen.schaefer&siemens-energy.com
 48437
@@ -194490,9 +194490,9 @@ Decimal
     Bill Huddleston
       spaderbaby&gmail.com
 48619
-  Stream Technologies Ltd
-    Melissa Jenkins
-      noc&stream-technologies.com
+  Pelion IoT Limited
+    Steven Crangle
+      steven.crangle&pelion.com
 48620
   BE INVEST International S.A.
     Sébastien PASSELERGUE
@@ -206254,9 +206254,9 @@ Decimal
     Josep Rubi
       josep.rubi&duagon.com
 51560
-  Informatics Systemhaus
+  Informatics-SYSTEMS
     Ralf Pachali
-      it&informatics-systemhaus.de
+      it&informatics.de
 51561
   Fry-IT Limited
     Keean Schupke
@@ -209335,8 +209335,8 @@ Decimal
       arave.abdous&aviation-civile.gouv.fr
 52330
   Chubb Systems Ltd
-    James Atherton
-      james.atherton&chubbfs.com
+    Matt Holt
+      matt.holt&chubbfs.com
 52331
   learntotechsolutions Limited
     Abdulrahman Al-Dabbagh
@@ -218952,7 +218952,7 @@ Decimal
 54734
   AdamsCon IT & Security Consulting Services Limited
     Lynn Grant
-      lynn.grant&adamscon.bz
+      lynn&grant.pa
 54735
   Zeit, Inc.
     Joe Cohens
@@ -219368,7 +219368,7 @@ Decimal
 54838
   Treasury Intelligence Solutions GmbH
     Markus Stepins
-      cloudit&tis.biz
+      security&tispayments.com
 54839
   Iridium Satellite LLC
     Web Admin
@@ -223938,7 +223938,7 @@ Decimal
     Anner J. Bonilla
       abonilla&hoyosintegrity.com
 55981
-  IIB Education Private Limited
+  IIB Career Institute Private Limited
     Prof. Shyam Soni
       admin&iibedu.com
 55982
@@ -225566,9 +225566,9 @@ Decimal
     IANA Administrator
       iana&dfinity.org
 56388
-  GTS Ground Transport Systems Austria GmbH
-    HAMMER Johannes
-      johannes.hammer&urbanandmainlines.com
+  Hitachi Rail Austria Gmbh
+    GOEBHARTER Michael
+      michael.goebharter&hitachirail.com
 56389
   The Munshi Group
     Sumit Munshi
@@ -229939,8 +229939,8 @@ Decimal
       sone.yoshiei&tomcom.co.jp
 57481
   TEAL Technology Consulting GmbH
-    Manuel Hoffmann
-      manuel.hoffmann&teal-consulting.de
+    Alexander Schmitt
+      alexander.schmitt&teal-consulting.de
 57482
   EVVA Sicherheitstechnologie GmbH
     Christian Leier
@@ -231706,9 +231706,9 @@ Decimal
     Manuel Diaz
       mannyjdiazmd&gmail.com
 57923
-  Open Physical Working Group
-    Lars Carlsen
-      pen&openphysical.org
+  OpenPhysical Foundation
+    Kate Gray
+      kate&pacs.dev
 57924
   Cobham SATCOM (Thrane & Thrane)
     Morten Lyckegaard
@@ -233898,9 +233898,9 @@ Decimal
     JP Negri
       negri&elekto.com.br
 58471
-  The Poor Man's Datacenter
-    William Hua
-      domainadministrator&thepoormansdatacenter.com
+  Unassigned
+    Removed 2026-11-17
+      no-reply&iana.org
 58472
   ZPrAE Sp. z o.o.
     Krzysztof Jakubczyk
@@ -237216,7 +237216,7 @@ Decimal
 59300
   Cross Design Group, Ltd.
     Lynn Grant
-      lgrant&nevacross.com
+      lynn&grant.pa
 59301
   LEGEND
     wang zan
@@ -241983,8 +241983,8 @@ Decimal
       iana-admin&calnexsol.com
 60492
   Ticketmaster
-    Greg Bowyer
-      greg.bowyer&ticketmaster.com
+    Network Services
+      networkservices&ticketmaster.com
 60493
   Ing. Alfredo Revenaz
     Alfredo Revenaz
@@ -244366,9 +244366,9 @@ Decimal
     Huang Qingmin
       wanzi49&163.com
 61088
-  MTNSAT
+  SDConnX
     Brian Govanlu
-      brian.govanlu&mtnsat.com
+      snmp&sdconnx.com
 61089
   Lighthouse Credit Union
     Sean LaBrie
@@ -246142,7 +246142,7 @@ Decimal
     Jens Becker
       v2px&layer9.space
 61532
-  ServerStep Technology
+  SERVERSTEP TECHNOLOGIES PRIVATE LIMITED
     Mayank Mittal
       mayank&serverstep.in
 61533
@@ -246858,8 +246858,8 @@ Decimal
     William Tandy
       william.tandy&bjshomedelivery.com
 61711
-  Jess Schallenberg
-    Jess Schallenberg
+  Jessica Schallenberg
+    Jessica Schallenberg
       jess.schallenberg&gmail.com
 61712
   Masoud Shokohi
@@ -248586,9 +248586,9 @@ Decimal
     Hiroyuki Satou
       cit_usg&wingarc.com
 62143
-  TRUSTCLOUD TECH, S.L.
-    Alberto Angón Robles
-      alberto.angon&trustcloud.tech
+  Safetransact Digital S.L.
+    Xavier da Silva
+      contact&safetransact.digital
 62144
   Persistent Telecom
     Chris Awad
@@ -250998,9 +250998,9 @@ Decimal
     Cooper Greer
       cooper.greer&multiplexnetworks.com
 62746
-  Antrapolation Technology Sdn Bhd
-    Chris Liaw
-      chris&antrapol.com
+  Malaysia KAZ Family of PQC Algorithm
+    Chris
+      chrisliaw&gmail.com
 62747
   Asga Pensionskasse
     Beat Zuberbühler
@@ -251967,8 +251967,8 @@ Decimal
       david.radcliffe&dms.fl.gov
 62988
   BlueRock Security, Inc.
-    Jody Scott
-      jody&bluerock.io
+    Efi Gatmor
+      efi&bluerock.io
 62989
   Mirion Technologies
     Matthew Becker
@@ -253647,8 +253647,8 @@ Decimal
       79662489&qq.com
 63408
   Summitronics
-    Sumitkumar Nagar
-      nagar.sumit&gmail.com
+    VANDANABEN SUMITKUMAR NAGAR
+      support&summitronics.com
 63409
   TeamHope
     Torsten Stein
@@ -254128,7 +254128,7 @@ Decimal
 63528
   U4me.4u
     Erin Bridges
-      aryannedemoore&gmail.com
+      bitsnpeaces222&gmail.com
 63529
   Dole plc
     Luis Palomo
@@ -255934,7 +255934,7 @@ Decimal
     Jörg Roschke
       joerg&quaelgeist.sm
 63980
-  PedSafety
+  Pelco Solutions
     Joshua Meier
       ps-engineering&pelcosolutions.com
 63981
@@ -257590,9 +257590,9 @@ Decimal
     Fredrik Magnusson
       fredrik.magnusson&naturskog.se
 64394
-  Sellplus TECH LLC
-    Domain Administrator
-      pki&sellplus.ru
+  Unassigned
+    Removed 2026-11-12
+      no-reply&iana.org
 64395
   com.ksbarnt
     Kenny Barnt
@@ -262851,7 +262851,7 @@ Decimal
       Robert.Khalil&ffb.de
 65709
   qonduit GmbH
-    Fabian Seidl
+    Martin Stiemerling
       info&qonduit.eu
 65710
   Sharonview Federal Credit Union
@@ -262948,7 +262948,7 @@ Decimal
 65733
   Moultbase
     Mézes Kende Noel
-      mlt.pen&moultbase.com
+      mezeskende&moultbase.com
 65734
   PicoKeys
     Pol Henarejos
@@ -263587,7 +263587,7 @@ Decimal
       daniel.donoso&trebide.com
 65893
   Fabory Netherlands
-    Henk van Gruijthuijsen
+    Martin Mašek
       iana-reg&fabory.com
 65894
   Henan Junyu Technologies co., Ltd.
@@ -264236,7 +264236,7 @@ Decimal
 66055
   Moultbase CAD for Code Signing
     Mézes Kende Noel
-      cad&moultbase.com
+      mezeskende&moultbase.com
 66056
   Fablaja
     Francz Varacha
@@ -264430,7 +264430,7 @@ Decimal
     Ali Kootabadi
       alikootabadi&gmail.com
 66104
-  Aragonese Institute of Health Sciences
+  Aragon Health Sciences Institute
     Carlos Telleria Orriols
       ctelleria&iacs.es
 66105
@@ -270139,8 +270139,8 @@ Decimal
       iana-pen&owner.com
 67531
   Con-Ex.io Schweiz GmbH
-    Markus Maier
-      markus.maier&con-ex.io
+    Con-Ex.io PKI Team
+      certmaster&con-ex.io
 67532
   Solcon Internetdiensten B.V.
     Noortje Cornelissen
@@ -270217,6 +270217,3102 @@ Decimal
   Airwave Communications
     Alvin Cacabelos
       a.cacabelos&airwavecommunication.com
+67551
+  Artica Tech
+    David Touzeau
+      david&articatech.com
+67552
+  WanJoon Moon
+    WanJoon Moon
+      moon&wnytech.co.kr
+67553
+  Mooring Project
+    Yunus Yaşar
+      yunus.yasar&pm.me
+67554
+  nVIRIFI
+    Raouf Bouacha
+      admin&nvirifi.com
+67555
+  StudioTech, LLC
+    George Nour
+      developer&studiotech.us
+67556
+  National Grid US CNI
+    Timothy Sullivan
+      Timothy.Sullivan4&NationalGrid.com
+67557
+  pwnstamp
+    Grégory OBANOS
+      contact&pwnstamp.org
+67558
+  PLENIT TECHNOLOGY, S.L.
+    David Amorín
+      product&plenit.com
+67559
+  RKR Networks LLP
+    Ajay Kumar Ravipati
+      aj&rkr-networks.com
+67560
+  DHMG-Dominican Oncology-Hematology
+    Derek Baden
+      derek.baden&commonspirit.org
+67561
+  Watermark Labs, Inc.
+    Daniel You
+      hello&trymorse.ai
+67562
+  ZERODAY TECHNOLOGIES S.R.L.
+    Teodor Radoi
+      teodor.radoi&zer0day.ro
+67563
+  Kermi GmbH
+    Larissa Zwinger
+      zwinger.larissa&kermi.de
+67564
+  ZensLab Co., Ltd.
+    DongKyu Lee
+      develop&zenslab.kr
+67565
+  OPTIMA LELA, INC.
+    Kellen WEI
+      Kellen_Wei&optimalela.com
+67566
+  Frontier Labs Private Limited
+    Ishaan Pandey
+      mail2frontierlabs&gmail.com
+67567
+  Netrak
+    Ishaan Pandey
+      contact&netrak.in
+67568
+  Pinja Digital Oy
+    Jarkko Tuominen
+      jarkko.tuominen&pinja.com
+67569
+  SGT sp. z o.o.
+    Michał Podsiadlik
+      iana&sgt.net.pl
+67570
+  Ozark Integrated Circuits
+    Don Faulkner
+      faulkner&ozarkic.com
+67571
+  2mm architektai
+    Rimas Abromavičius
+      mail&chionsas.lt
+67572
+  RINUX
+    Arturo Bianchi
+      devops&rinux.it
+67573
+  Municipality of Princeton
+    Brian Fenner
+      bfenner&princetonnj.gov
+67574
+  iDen2
+    Philip Fahim
+      philip&iden2.com
+67575
+  MSWLab
+    Michael Wells
+      mikewells&mswlab.com
+67576
+  Digital Line Co., Ltd.
+    Jongha Kim
+      jaggum90&naver.com
+67577
+  CapricornTrust Technologies Pvt. Ltd.
+    Rajesh Mittal
+      rajesh&capricorntrust.com
+67578
+  IMMERSIVA S.R.L.
+    Marco Venuti
+      marco.venuti&ikon.it
+67579
+  Home Credit India
+    Sanjeet Kumar
+      sanjeet.kumar&homecredit.co.in
+67580
+  Blindsight Technologies AG
+    Filipe Azevedo
+      filipe.azevedo&blindsight.io
+67581
+  LYC INTELLIGENT SYSTEMS S.A.C.
+    Christian Shica
+      cshica&gmail.com
+67582
+  Neatolabs LLC
+    Yoan Andreev
+      iana&neatolabs.io
+67583
+  Belleville Police Service
+    IT Services Unit
+      bps.itservices&bellevilleps.ca
+67584
+  Hlib Lukavetskyi
+    Hlib Lukavetskyi
+      admin&hlib.cz
+67585
+  KDDI CORPORATION
+    Kota Endo
+      smdp-dev&kddi.com
+67586
+  Tiernan Messmer
+    Tiernan Messmer
+      iana&nv.io
+67587
+  beijing ziweixin technology co ltd.
+    gao mandeng
+      gaomandeng&163.com
+67588
+  Shaanxi TeraTalos Information Technology Co., Ltd.
+    Yanan Zhao
+      zhaoyanan&csdun.com
+67589
+  Pri Ltd (cmnSense)
+    Szabolcs Gyurko
+      szabolcs&cmnsense.org
+67590
+  Baron Aerial Media LLC
+    Kevin Baron
+      k.baron&baronaerial.com
+67591
+  José Ángel Alegre
+    José Ángel Alegre
+      iana-pen.cancel072&simplelogin.com
+67592
+  Fells Code LLC
+    Brandon Corbett
+      iana&fellscode.com
+67593
+  Beijing Zhimengxingchen Technology Co., Ltd.
+    Jenming Li
+      jenmingli&zhimeng.io
+67594
+  Astute Systems
+    Ross Newman
+      ross.newman&astutesys.com
+67595
+  DotNet Talk AB
+    Mehdi Mohseni
+      Mehdi.mohseni&dotnet-talk.com
+67596
+  Maciej Kuklewski IT Professional
+    Maciej Kuklewski
+      pen_mkitpro&outlook.com
+67597
+  DXC Technology
+    Mark Hebden
+      anz-ai-engineering&dxc.com
+67598
+  Cortex Access
+    Aidan Nakache
+      x&cortexus.co
+67599
+  Kernix JSC
+    Pavel Filchenko
+      mail&kernix.ru
+67600
+  ACTAtek
+    Huang Hsuan Huan
+      peter&actatek.com
+67601
+  iBoostUp Pty Ltd
+    Fabio Mancini
+      pki&iboostup.com
+67602
+  roboa AG
+    Pascal Auf der Maur
+      software&roboa.ch
+67603
+  SKABE FLIS AB
+    JARL KARLSSON
+      jalle&skabe.se
+67604
+  Cristie Data GmbH
+    Volker Wester
+      Volker.Wester&cristie.de
+67605
+  Tecnologias Plexus S.L. - Producto
+    Manuel Suárez Vidal
+      manuel.suarezvidal&plexus.es
+67606
+  PKIaaS.io
+    Lyas Spiehler
+      lspiehler&gmail.com
+67607
+  Iya CyberSecurity Solutions, LLC
+    Robert Broeckelmann
+      robert&iyasec.io
+67608
+  City of Gainesville
+    Paul Ackerman
+      ackermanp1&gainesvillefl.gov
+67609
+  TEEMO TECHNOLOGY LTD
+    Harry Varatharasan
+      support&complycube.com
+67610
+  Clanto Services
+    Antonio Esposito
+      assistenza+iana&clanto.it
+67611
+  ForwardingPlane, LLC
+    Nick Buraglio
+      buraglio&forwardingplane.net
+67612
+  Labor Becker
+    IT Department
+      edv&labor-becker.de
+67613
+  Hoil Ryu
+    Hoil Ryu
+      reitheta&gmail.com
+67614
+  Rhizomatics
+    Jeffrey Burrows
+      jrb&rhizomatics.org.uk
+67615
+  FairSSL A/S
+    Sole Viktor
+      info&fairssl.dk
+67616
+  George Kent (Malaysia) Berhad
+    Vincent Wong
+      vincent.wong&georgekent.net
+67617
+  IP²HX (Intellectual and Industrial Property Holding & Exchange)
+    Sebastian Millan
+      operations&kimunverse.com
+67618
+  JuridicApp
+    Sebastian Millan
+      operations&juridicapp.net
+67619
+  butterpigs
+    Benjamin Higgins
+      iana&butterpigs.com
+67620
+  1AN Inc.
+    hun wook kim
+      hwkim&cloud1an.com
+67621
+  7G Fuse
+    Muhammad Maisam
+      m.mohsin&7gfuse.com
+67622
+  Apricot Heavy Industries Pty Ltd
+    Ben Knight
+      ben&apricot.net.au
+67623
+  Netlab AC CN
+    Wang Junkang
+      admin&netlab.ac.cn
+67624
+  Glatt GmbH
+    Christian Langenbacher
+      helpdesk&glatt.com
+67625
+  Contra Sport GmbH
+    Dirk Wommelsdorf
+      it&contra.de
+67626
+  Onno Media
+    Serhat Timar
+      stimar&onnomedia.com
+67627
+  IDENTT sp. z o.o.
+    Marek Kędziera
+      marek.kedziera&identt.pl
+67628
+  Bröderna Carlström Trävaru AB
+    Fredrik Carlström
+      fredrik&brcarlstrom.se
+67629
+  Jonathan Rubini
+    Jonathan Rubini
+      pen&rubini.be
+67630
+  Presight AI
+    Azarudeen Mohamed Yaseen
+      azarudeen.yaseen&presight.ai
+67631
+  FROETEK-Kunststofftechnik GmbH
+    IT-Department
+      it&froetek.de
+67632
+  Azalio Technologies Pvt. Ltd.
+    Navjeet Singh
+      navjeet.singh&azalio.io
+67633
+  Association Pharmacists Belgium
+    Erwin Vanderhaeghen
+      erwin.vanderhaeghen&apb.be
+67634
+  Steelborn LLC
+    Steelborn Network Operations
+      info&steelborn.net
+67635
+  SkyPulse Communications
+    SkyPulse Communications
+      pki&skypulse.net
+67636
+  Justice AV Solutions Inc.
+    Jesse Moore
+      jesse.moore&javs.com
+67637
+  GIBIRNET İletişim Hizmetleri Sanayi ve Ticaret Anonim Şirketi
+    Ahmet AK
+      ahmetak&gibir.com.tr
+67638
+  AB Computer Elektronik
+    Andreas Blum
+      andreas&a-blum.de
+67639
+  Ortomatic Ltd
+    Frank Tonjes
+      frankt&ortomatic.io
+67640
+  Chad Marple
+    Chad Marple
+      cmarple&gmail.com
+67641
+  WebRAY Tech Group Inc.
+    zongyuan wang
+      wangzongyuan&webray.com.cn
+67642
+  NUWAY RESPONSE PTY LTD
+    Tony Tanios
+      t.tanios&sellzo.com
+67643
+  Government Technology Agency of Singapore
+    Peng Tian
+      TIAN_peng&tech.gov.sg
+67644
+  devguard GmbH
+    Arvid Picciani
+      netop&devguard.io
+67645
+  Società Servizi Informatici Sammarinese SPA
+    Alessandro Rossi
+      alessandro.rossi&ssis.sm
+67646
+  Meridian Technology Center
+    Kenneth Duke
+      PKI&meridiantech.edu
+67647
+  SINTEK Srl
+    ACHILLE Amedeo
+      amedeo.achille&sinteksrl.net
+67648
+  PhalanxAI Security LLC
+    Anthony Trujillo
+      founder&phalanxaisec.com
+67649
+  Pound of Cure, LLC
+    Sierra Miller
+      sierra.miller&poundofcureweightloss.com
+67650
+  ScaiLabs B.V.
+    Marcel v. Birgelen
+      marcel.vanbirgelen&scailabs.ai
+67651
+  CINERI
+    Mbaye NDIAYE
+      mbaye.ndiaye&cineri.sn
+67652
+  Celare Quantum Communications
+    Peter Michael Bruun
+      pb&celare-quantum.com
+67653
+  Shineful
+    Wang Li
+      edward&shineful.cn
+67654
+  Nelson Rocha Ramos
+    Nelson Rocha Ramos
+      nelsonramos&ua.pt
+67655
+  Ergosana d.o.o.
+    Ljuban Tomic
+      info&ergosana.com
+67656
+  Subnetly, Inc
+    Subnetly Engineering
+      iana&subnetly.com
+67657
+  Quantifind, Inc.
+    Daniel Howard
+      ops&quantifind.com
+67658
+  idruide SAM
+    Jean-Baptiste Pin
+      contact&idruide.com
+67659
+  WAN4YOU
+    Mohamed El Bouddunti
+      mohamed&wan4you.net
+67660
+  Kilantis
+    Nadim El Boustani
+      nadim.elboustani&kilantis.com
+67661
+  D&AT Company Co., Ltd.
+    Byounguk Park
+      contact&dnatcompany.com
+67662
+  Asim Pervez
+    Asim Pervez
+      asimpervez76&gmail.com
+67663
+  SELPROM TECNOLOGIA LTDA
+    Wagner Moreira
+      wagnermoreira88&gmail.com
+67664
+  PEB (Portable Executable Bundle)
+    Sebastian Millan
+      operations&kimunverse.com
+67665
+  IRB (Interoperable Rights Bundle)
+    Sebastian Millan
+      operations&kimunverse.com
+67666
+  AIoTrust
+    Fabien Bouchard
+      fabien.bouchard&aiotrust.io
+67667
+  Otto Ursinyi
+    Otto Ursinyi
+      otto&ursinyi.hu
+67668
+  ABSOFT ASIA
+    Albert B Tsou
+      albert&absoft.asia
+67669
+  Trojan Unicorn Ventures LLC
+    Robert Fitzgerald
+      admin&trojanunicorn.com
+67670
+  C319 IT Services GmbH
+    Oliver Jarmes
+      oliver.jarmes&c319.de
+67671
+  Medteris Corp.
+    David Nunes
+      dnunes&medteris.com
+67672
+  GMB Computers SRL
+    Tanasie Radu
+      noc&gmbcomputers.ro
+67673
+  Solarbridge Technology Inc.
+    Qi (Kemp) Qiu
+      info&solarbridge.us
+67674
+  Fox River Fursuit Events Inc.
+    Wolferajd Wolf
+      wolferajd&foxriverfurevents.org
+67675
+  GoCodeIT Inc
+    Sepehr Ahmadi
+      domainsupport&gocode.it
+67676
+  Asylon Incorporated
+    Eric Timmons
+      etimmons&asylonrobotics.com
+67677
+  Red Distribution
+    Maria Kostrova
+      info&red-dst.ru
+67678
+  Magne Haagen Grøtting
+    Magne Haagen Grøtting
+      magnetrout&gmail.com
+67679
+  EDW TI Solucoes em Informatica
+    Carlos Eduardo Pereira Dutra
+      eduardo&edwti.com.br
+67680
+  Swiss Timing Ltd.
+    HÄBERLI, Jean Marcel
+      swt-iana-pen&swisstiming.com
+67681
+  NibblePoker
+    Herwin Bozet
+      iana-oid&nibblepoker.lu
+67682
+  Kinective
+    Ilya Teterev
+      Ilya.Teterev&kinective.io
+67683
+  Torsten Dargers
+    Torsten Dargers
+      iana_assignments&t.hhzz.de
+67684
+  EPISCOPAL COMMUNITIES AND SERVICES FOR SENIORS
+    MALEAKHI ADI
+      SUPPORT&ECSFORSENIORS.ORG
+67685
+  MicroIDx
+    MARWAN ABAALKHAIL
+      marwan&microidx.com
+67686
+  Libre Systems
+    Patrick Mulcahy
+      patrick&libresystems.org
+67687
+  Erasmushogeschool Brussel
+    Helpdesk IT
+      helpdesk.it&ehb.be
+67688
+  Sebastian Llanos Arroyo
+    Sebastian Llanos Arroyo
+      sebasllanos98&gmail.com
+67689
+  Next Networks Inc.
+    Justin Noah Liam Franke
+      j.franke&nextserv.eu
+67690
+  LockWire Labs
+    Dave Hadner
+      dave&lockwire.org
+67691
+  Uluka Systems Pvt Ltd
+    Ishan Anant Karve
+      info&uluka.tech
+67692
+  AOB (Autonomous Operations Bundle)
+    Sebastian Millan
+      operations&kimunverse.com
+67693
+  KGB (Knowledge Graph Bundle)
+    Sebastian Millan
+      operations&kimunverse.com
+67694
+  ELB (Executable Learning Bundle)
+    Sebastian Millan
+      operations&kimunverse.com
+67695
+  Coregate
+    Ümit Yonev
+      umit&coregate.com.tr
+67696
+  Invicta Trust Services
+    Patrick Beckman Lapré
+      legal&invicta-trust-services.eu
+67697
+  Kyndryl Deutschland Business & Technology Services GmbH
+    Sascha Schwarz
+      Sascha.Schwarz1&kyndryl.com
+67698
+  CCTSGlobal
+    Jays Surya Ravi
+      harry&cctsglobal.com
+67699
+  Lunsight, LLC
+    Stanislav Zhevachevskyi
+      pki&lunsight.com
+67700
+  NACVIEW Sp z o o
+    Piotr Koronka
+      iana&nacview.com
+67701
+  Shield & Dagger s.r.o.
+    Radek Goláň jr.
+      r.golan&protonmail.com
+67702
+  Proforge Ltd.
+    ILIYA IVANOV
+      i.ivanov&proforge.org
+67703
+  Calibour Limited
+    Alyx Funken
+      alyx&calibour.com
+67704
+  INFICARE (M) SDBN BHD
+    Anoop Sherchan
+      anoop&inficare.com.my
+67705
+  SupraNet Technology Co., Ltd.
+    YukPing Fong
+      fangyuping&supranett.com
+67706
+  Ondato, UAB
+    Dmitrij Olifer
+      dmitrij.olifer&ondato.com
+67707
+  Cintoo SAS
+    Jarno Adrien
+      security&cintoo.com
+67708
+  Isaac Grannis
+    Isaac Grannis
+      iana-pen&xyban.net
+67709
+  VIRTUA-NETWORKS
+    Jerome LOUIS
+      info&vnetx.com
+67710
+  Wolferajd Entertainment LLC
+    Wolferajd Wolf
+      Wolferajd&Wolferajd.com
+67711
+  Sedna Inc
+    Peter Dormehl
+      pdormehl&sedna.net
+67712
+  GSTAG
+    Pernisek Florian
+      fpernisek&gstag.com
+67713
+  Zentryx Global Systems Pvt. Ltd.
+    Sivakumar P P
+      siva&zentryxglobal.com
+67714
+  Wilhelm Integrated Solutions
+    Matt Thomas
+      mattt&wilhelm.com.au
+67715
+  Beijing InHand Networks Technology Co., Ltd.
+    Luo Junfeng
+      luojf&inhand.com.cn
+67716
+  Sandor Kunyik
+    Sandor Kunyik
+      hostmaster&admin.civicus.us
+67717
+  CrushFTP, LLC
+    CrushFTP, LLC
+      support&CrushFTP.com
+67718
+  Luo Lingyuan
+    Luo Lingyuan
+      luolingy_awa&outlook.com
+67719
+  广东汉为信息技术有限公司 (Guangdong Hanwei Information Technology Co., Ltd.)
+    林俊荣 (Lin Junrong)
+      linjunrong&hwsys.cn
+67720
+  Pikotera, UAB
+    Algis Karpavicius
+      algis&pikotera.com
+67721
+  University Hospital Dubrava
+    Nikolina Novak
+      nikolina.novak12&gmail.com
+67722
+  Structure Applied LLC
+    Nick Adams
+      support&structureapplied.com
+67723
+  Nightingale Security
+    John Hsu
+      hsu&nightingalesecurity.com
+67724
+  uwuWARE GmbH
+    Ryan Petroschka
+      info&uwuware.com
+67725
+  Keytos Security Inc
+    Igal Flegmann
+      igal&keytos.io
+67726
+  Steven Weiler
+    Steven Weiler
+      steve&steveweiler.dev
+67727
+  Igor Castro
+    Igor Castro
+      castrig&proton.me
+67728
+  Grandtec
+    freeke lu
+      lulifeng&grandtec.com.cn
+67729
+  Earthbook Inc.
+    Eddie Pai
+      4d&lidar.com.tw
+67730
+  Wevo System Sdn. Bhd.
+    Mohammad Sofian Ya'akub
+      sofian&wevetel.com
+67731
+  Terto Networks Ltda
+    Eduardo Terto
+      contact&tertonetworks.com
+67732
+  Thinkstratum Ltd
+    Vladimir Ignatov
+      info&pactway.io
+67733
+  Unassigned
+    Removed 2026-12-12
+      no-reply&iana.org
+67734
+  Unassigned
+    Removed 2026-12-12
+      no-reply&iana.org
+67735
+  Bornholms Regionskommune
+    Thomas Larsen
+      teknikalarm&brk.dk
+67736
+  Eurotherm Ltd
+    Karl Wakeham
+      karl.wakeham&watlow.com
+67737
+  Sogedin Spa
+    Giordano Vanoli
+      giordano.vanoli&sogedin.it
+67738
+  SARP Systems
+    Engineering Team
+      info&sarpsystems.com
+67739
+  Valid8.com, Inc.
+    Stuart Allen
+      stuart&valid8.com
+67740
+  Randtronics Pty Ltd
+    Bob Adhar
+      security&randtronics.com
+67741
+  Krasinform JSC
+    Igor Siniborov
+      i.siniborov&krasinform.ru
+67742
+  Haute école pédagogique du Valais | HEP-VS
+    Sebastian Berchtold
+      sebastian.berchtold&hepvs.ch
+67743
+  Skelgard GmbH
+    Christian Meinerding
+      christian.meinerding&skelgard.com
+67744
+  Adalvo Ltd
+    Frank Fischer
+      frank.fischer&adalvo.com
+67745
+  Region Skåne
+    Victor Dahlblom
+      victor.dahlblom&med.lu.se
+67746
+  Ariel OS
+    Christian Amsüss
+      christian&amsuess.com
+67747
+  eGov Foundation
+    Jagankumar Elangovan
+      jagan.kumar&egov.org.in
+67748
+  Pen-Link, LTD.
+    Penlink IT
+      plit&penlink.com
+67749
+  Manuel Bergler
+    Manuel Bergler
+      manuel.bergler&berglerm.de
+67750
+  M-Tec Systems, Inc
+    Matthew Johnson
+      mjohnson&mtecsystems.com
+67751
+  Viakom GmbH
+    Axel Juraske
+      helpdesk&viakom.de
+67752
+  TimberIT AB
+    Johan Halling
+      johan.halling&timberit.com
+67753
+  Kimbal Private Limited
+    Muzahid Ul Islam
+      muzahid.ul&kimbal.io
+67754
+  OpenCloud Business
+    Nishad Ali
+      opencloud.business&gmail.com
+67755
+  Areca Embedded Systems Pvt. Ltd.
+    CH. Siva Naga Babu
+      info&areca.in
+67756
+  KANTEGA AS
+    Abid Ali Teepo
+      pki&kantega.no
+67757
+  Uhlmann & Zacher GmbH
+    Product Compliance
+      qm.uz&assaabloy.com
+67758
+  NOZZL SAS
+    Dinusha Fernando
+      dinusha&legalone.fr
+67759
+  H C S Vishwajith
+    Hengodage Chathuranga Surath Vishwajith
+      pen&chathu.me
+67760
+  AQ1 Systems
+    Skye Bragg
+      platform-eng&aq1systems.com
+67761
+  allentis
+    Fabrice ROUSSE
+      fabrice.rousse&allentis.eu
+67762
+  Tathata Systems
+    Richard Nicholson
+      RichardTathata&proton.me
+67763
+  Perang Rayaneh Co.
+    Alireza  Faridi
+      admin&perang.co
+67764
+  TracInnovations
+    Thomas Gaass
+      tga&tracinnovations.com
+67765
+  FermiHDI Ltd.
+    iana-contact
+      iana-contact&fermihdi.co.nz
+67766
+  Infisical
+    Maidul Islam
+      maidul&infisical.com
+67767
+  SignWhiteHub
+    Juan Pablo Lobato Gonzalez
+      pki&signwhitehub.com
+67768
+  Ministry of Health Kuwait
+    Sadeq Lari
+      infoperations&moh.gov.kw
+67769
+  ENEA S.A.
+    ENEA S.A.
+      przemyslaw.podlezanski&enea.pl
+67770
+  Rajaji Rajkumar
+    Rajaji Rajkumar
+      rajajiraj15&gmail.com
+67771
+  Neon Systems
+    Enrique Sevilla Duran
+      e.sys.neon&gmail.com
+67772
+  CEDUC UCN
+    José Luis Moreira
+      direccion.calidad&ceduc.cl
+67773
+  SKYLINK NEXT GLOBAL PRIVATE LIMITED
+    AMARNATH MAJUMDAR
+      amarnath&skycom.in
+67774
+  Bang Bang Marketing
+    Christian Zimmer
+      christian&bangbang.marketing
+67775
+  NAVER Cloud Trust Services Corp.
+    Hogeun Yoo
+      hogeun.yoo&navercorp.com
+67776
+  STVN SERVICOS E PRODUCAO AUDIOVISUAL LTDA
+    Steven Pascal NOULET
+      steven&stvn.com.br
+67777
+  Depth For Safety
+    delaram esmradi
+      info&dfs-network.om
+67778
+  Angelys
+    Guillaume de Buxeuil
+      gderou&gmail.com
+67779
+  Technologies doclinc
+    doclinc PKI
+      support&doclinc.io
+67780
+  HAS CORP SRL
+    Bogdan Hutuleac
+      contact&hascorp.ro
+67781
+  Windrose
+    Furquan Ahmed
+      mfurquanahmed&gmail.com
+67782
+  Christian Moser
+    Christian Moser
+      christian&cmoser.eu
+67783
+  EVO Power Pty Ltd
+    Parag Panchal
+      parag.panchal&evopower.com
+67784
+  OLANIX Inc.
+    Gary Chen
+      gary.chen&olanix.ai
+67785
+  WeChall
+    Christian Busch
+      support&wechall.net
+67786
+  Geniox Services BV
+    Jorge Rovira
+      jr&geniox.com
+67787
+  Fischer Panda GmbH
+    Kai Hasenklever
+      khasenklever&fischerpanda.de
+67788
+  Sorsix International
+    Tomche Delev
+      tomche.delev&sorsix.com
+67789
+  Nuna Health LLC
+    Sojung Lee
+      trust&nuna.com
+67790
+  RDCPASS
+    Phil Odinga
+      pki&rdcpass.gouv.cd
+67791
+  Revega AB
+    Simon Nilsson
+      simon&revega.se
+67792
+  Hira Awan
+    Hira Awan
+      hira.awan&ELLKAY.com
+67793
+  FIRST NUMISMATIC TECH CONSULTANTS-FZCO
+    Trust Services Administrator
+      alejandromagno&firstnumismatic.tech
+67794
+  Evolution Networks GmbH
+    Patrick Weber
+      engineering&evo.swiss
+67795
+  Vega Security, Inc.
+    Vega IT
+      iana&vega.io
+67796
+  Christian Moser
+    Christian Moser
+      christian.moser&c-moser.at
+67797
+  SunTiS Ltd
+    SunTiS OID Management Authority
+      iana&suntis.ch
+67798
+  Astera Labs
+    Matthew Goodrich
+      infosec&asteralabs.com
+67799
+  Christian Brandenburg
+    Christian Brandenburg
+      christianbrandenburg&protonmail.com
+67800
+  VGLNT
+    Alin Nica
+      contact&vglnt.dev
+67801
+  Luci Digital Tech Services Corp.
+    Daryl Harr
+      daryl&lucidigital.net
+67802
+  Zhejiang Leapmotor Technology Co., Ltd.
+    Peijun Fu
+      fu_peijun&leapmotor.com
+67803
+  Datamine Corporate Limited
+    Stephen Bucks
+      rnd&dataminesoftware.com
+67804
+  Xecuoia
+    Gustavo José Rodríguez Luengo
+      gustavo.rodriguez&xecuoia.com
+67805
+  WALA Heilmittel GmbH
+    Timo Piefel
+      timo.piefel&wala.de
+67806
+  Egypt Trust (the Egyptian Company for Digital Signature and Information Security)
+    Mohamed AbdelFattah
+      mabdelfattah&egypttrust.com
+67807
+  RobCo GmbH
+    Bernhard Vorhofer
+      bernhard.vorhofer&robco.de
+67808
+  Zaruc Tecnologia S.A.
+    Rubens Carlos Cortes
+      adm&zaruc.com.br
+67809
+  Műszer Automatika Kft.
+    Bence Horváth
+      horvath.bence&muszerautomatika.hu
+67810
+  Smarsh CR&A
+    Vladyslav Mud
+      vladyslavmd&callcabinet.com
+67811
+  William Shockey
+    William Shockey
+      mxbwilly&outlook.com
+67812
+  Seneca s.r.l.
+    Manuel Moschin
+      m.moschin&seneca.it
+67813
+  Nexalis Core
+    Gilbert Martin
+      gilbert&netsynag.com
+67814
+  Avren
+    Angelo Breuer
+      info&angelobreuer.de
+67815
+  Mondi Dynäs AB
+    Sofia Sahlén
+      sofia.sahlen&mondigroup.com
+67816
+  Zaccone Labs LLC
+    Zaccone Labs Registry Contact
+      tiboulenmail&proton.me
+67817
+  KLS Martin SE & Co. KG
+    IT Servicedesk
+      servicedesk&klsmartin.com
+67818
+  Jinan Xinxing Electronic Technology Co., Ltd.
+    Xueqiang Li
+      905933030&qq.com
+67819
+  Avaneidi
+    Alessia Marelli
+      alessia.marelli&avaneidi.com
+67820
+  LIUXYON
+    KAI LIU
+      noc&xiaoyu.net
+67821
+  RheinNetz GmbH
+    Tobias Rath
+      t.rath&rng.de
+67822
+  2A2D les passereaux
+    Charles Servel
+      nursty&proton.me
+67823
+  nekomakura
+    Nekomakura
+      neko-makura&outlook.com
+67824
+  Phronto Group LLC
+    Sheldon Bernstein
+      sbernstein&phronto.com
+67825
+  Belelectromontazhnaladka
+    Alexander Savonchik
+      oit&bemn.by
+67826
+  ADOLPHSON-GRAY CONSULTING PTY LTD
+    Grant Gray
+      admin&agc.net.au
+67827
+  SGR Audio
+    Stuart Ralston
+      stuart&sgraudio.com.au
+67828
+  Agd Productions, Inc.
+    Alberto Guerra
+      AlbertoGuerra&agdproduction.com
+67829
+  Smartizer
+    Christopher Glen Paoloni
+      chris.paoloni&smartizer.com.au
+67830
+  EncryptionSign Inc.
+    WANGWEI ZHOU
+      wangyang&mail.encryptionsign.com
+67831
+  nCight, Inc
+    Alonzo Sexton
+      bd&ncight.com
+67832
+  Gemeente Emmen
+    Bram Gebbeken
+      alex&detechnischejongens.nl
+67833
+  Aksyn Private Limited
+    Akash Philip K
+      akash.philip.k&aksyn.in
+67834
+  MIMI STUDIO LLC
+    Halima Akter
+      product&themimi.studio
+67835
+  esarom gmbh
+    Stefan Zimmermann
+      edvhotline&esarom.com
+67836
+  Agentizer, LLC
+    Ahmed Ibrahim ElSayed Ahmed
+      ahmeddark369&gmail.com
+67837
+  SENSONET
+    Daniel Vázquez
+      daniel&sensonet.com
+67838
+  Sysr00t Labs Pvt Ltd
+    Naveed Maik
+      naveed.malik&sysr00t.net
+67839
+  Quatt B.V.
+    Luke Otto
+      luke&quatt.io
+67840
+  MinComplySentinel Carsten Ruhnau
+    Carsten Ruhnau
+      kontakt&mincomplysentinel.de
+67841
+  Gestión Integral de Cobranzas S.A.
+    Iván Bobrosky
+      sistemas&gesinco.com.ar
+67842
+  TheClabs
+    Mariano Omar Morales
+      elcuim&gmail.com
+67843
+  Thrax Audio
+    Rumen Artarski
+      rumen&thraxaudio.com
+67844
+  VALERYAN PTE. LTD.
+    Ichsan Sipala
+      valis01&valeryan.com
+67845
+  BuiltAir
+    Phoebe Bright
+      phoebebright&vividlogic.ie
+67846
+  Adam Cheney
+    Adam Cheney
+      adam.g.cheney&outlook.com
+67847
+  MSB Technology Corporation
+    Jonathan Gullman
+      hello&msbtechnology.com
+67848
+  Private Vector AI Sp. z o.o.
+    Andrzej Tuchołka
+      andrzej&privatevector.ai
+67849
+  Nomi Energy Pty Ltd
+    Alan Lim
+      support&nomi.energy
+67850
+  Wuhan Intelligence Metro Technology Co.Ltd
+    Shenglong Yu
+      slyu&wimetro.com
+67851
+  Offcenit AS
+    Jon Brede Skaug
+      jon.brede.skaug+iana&offcenit.no
+67852
+  Kiurutimber Oy
+    Jarmo Blomberg
+      jarmo.blomberg&kiurutimber.fi
+67853
+  Virtec
+    Juan Andres Mondolo
+      administrator&virtec.com.ar
+67854
+  Wedo Bilgi Teknolojileri AS
+    Ramazan Kilimci
+      ramazan&wedo.com.tr
+67855
+  Nycomm Networks
+    Nic Boman
+      nic&nycomm.net
+67856
+  VirdraStudio
+    Dawid Drabik
+      dawid.drabik0&gmail.com
+67857
+  IFD Technologies Inc.
+    Edward Fung
+      edward.fung&ifdtech.com
+67858
+  Celari
+    Sean Latimer
+      registry&celari.dev
+67859
+  Matt Doza
+    Matt Doza
+      mdoza&me.com
+67860
+  星涵煦 (Xing Hanxu)
+    星涵煦 (Xing Hanxu)
+      awa&em1.2233648.xyz
+67861
+  Klarcode GmbH
+    Klarcode Support
+      support&klarcode-gmbh.de
+67862
+  COVADA Co,. Ltd
+    COVADA TECH Administrator
+      covadatech&covada.co.kr
+67863
+  Nextech Systems
+    Nextech Systems Development Team
+      nextech&nextechsystems.com.au
+67864
+  New American Funding
+    Jeff Farinich
+      jeff.farinich&naf.com
+67865
+  HKL Skog AB
+    Stefhan Stjärnås
+      stefhan&somlos.se
+67866
+  JazzWorld Pakistan Limited
+    Ahmed Nauman Hashmi
+      ahmed.nauman&jazz.com.pk
+67867
+  Arctic Tern ehf.
+    Kría Elínarbur
+      kria.elinarbur&arctictern.is
+67868
+  Cachelan
+    Caleb Snider
+      dev&cachelan.com
+67869
+  One telecom
+    Bruno Pereira
+      bpacheco&onetelecom.pt
+67870
+  INTERBEEP UK LTD
+    Rohit Dua
+      iana&interbeep.com
+67871
+  Silverlake MasterSAM
+    Phuah Yee Keat
+      mastersam.msam.aws&silverlakeaxis.com
+67872
+  SpecFile Project Sp. z o.o.
+    Katarzyna Abramowicz
+      katarzyna.abramowicz&specfile.pl
+67873
+  GigaDevice Semiconductor Inc.
+    Ethon.Yang
+      zhiqiang.yang&gigadevice.com
+67874
+  SYNHAWK s.r.o.
+    Ashok Uradníček
+      iana-pen&synhawk.com
+67875
+  Enrique Guitart Baraut
+    Enrique Guitart Baraut
+      enrique.guitart&gmail.com
+67876
+  MagiClick Digital
+    Tayfun Yüksel
+      tyuksel&magiclick.com
+67877
+  AXELK
+    Axel King
+      IANA-PEN&ACCOUNT.VG
+67878
+  SJB Consulting LLC
+    Steve Boyle
+      steve&sjbconsulting.ai
+67879
+  Telefonica Brasil - Cognis
+    Henrique Moreira
+      henrique.moreira1&telefonica.com
+67880
+  Orchard City Amateur Radio Club
+    Darcy J Buskermolen
+      darcy&dbitech.ca
+67881
+  Viniplast Indústria e Comércio de Lonas LTDA
+    Derick Arvenil de Jesus Pereira
+      ti&viniplast.com.br
+67882
+  Bouncr Labs, Inc.
+    Caleb Delbridge
+      caleb&bouncrlabs.com
+67883
+  Centre Hospitalier Universitaire de Clermont-Ferrand
+    Fohr Jean-Noël
+      jnfohr&chu-clermontferrand.fr
+67884
+  Visualisierungsinstitut der Universität Stuttgart
+    Christoph Müller
+      christoph.mueller&visus.uni-stuttgart.de
+67885
+  Cloud Native Teknoloji Bilisim ve Danismanlik Ticaret ve Sanayi A.S. (CloudNativeWorks)
+    Safa Pehlivan
+      safa&cloudnativeworks.com
+67886
+  Xishuang Banna,Dadi Shenyun,Technology Co., Ltd.
+    Hongjian Li
+      Q&yuncha.cn
+67887
+  Gray Security and Risk Management
+    Michael Gray
+      michael&grayrisk.net
+67888
+  Utilvo
+    Islam Ayoub
+      info&utilvo.com
+67889
+  Viktor Tereschenkov
+    Viktor Tereschenkov
+      wayler87&gmail.com
+67890
+  VARIABLECONSTANT, LLC
+    John Martellaro
+      john&variableconstant.com
+67891
+  Laboratorio de Multimedia e Internet
+    Giovanni Alfredo Garciliano Diaz
+      hola&campanita.org
+67892
+  DCI Technologies Inc.
+    William Skinner
+      noc&dcitech.com
+67893
+  make Utopia GmbH
+    Jochen Körtner
+      jk&it.kollektiv.hamburg
+67894
+  Barnab Limited
+    Aleksander Napieraj
+      alek&barnab.xyz
+67895
+  Ciubi.NET SRL
+    Radu Stefan Ciubotaru
+      stefan&ciubi.net
+67896
+  Bulletproof Software LLC
+    Marvin Colgin
+      MCOLGIN&GMAIL.COM
+67897
+  South East University Chengxian College CS Association
+    Leo Jia
+      im.leojia&gmail.com
+67898
+  Fidelir S.R.L.
+    Victor Tataru
+      victor.tataru&fidelir.com
+67899
+  Darestan Sannat Nikan
+    Ali Fathi
+      fathi.ali12&gmail.com
+67900
+  Docusolution s.r.o.
+    Karel Fischl
+      karel.fischl&docusolution.cz
+67901
+  Mamura Inter Media PT
+    Muhammad Fawzy
+      noc&mamura.net.id
+67902
+  Parason Machinery (India) Private Limited
+    Kaspa Umakanth
+      kaspa.umakanth&parason.com
+67903
+  Symbase Hydrogen Energy
+    Wojciech Domżalski
+      it&symbase-group.com
+67904
+  Documentos Digitales PSC C.A
+    Jose Tadeo Monagas
+      jmonagas&firmedigital.com
+67905
+  HOUWA SYSTEM DESIGN K.K.
+    yoshitaka osaki
+      osaki&houwa-js.co.jp
+67906
+  Antillion Ltd
+    Alistair Bradbrook
+      abradbrook&antillion.com
+67907
+  Orthomerica Products, Inc.
+    Cloud Operations
+      cloudops&orthomerica.com
+67908
+  Banque Centrale de la Republique de Guinee
+    Service Reseau et Securite, DSI
+      bcrg.ars&bcrg-guinee.org
+67909
+  Spring systems s.r.o.
+    Zdeněk Toula
+      zdenek.toula&springsystems.cz
+67910
+  PTTS
+    Neil Proctor
+      contact&pttsllc.com
+67911
+  IDevSec
+    Kashish Kanojia
+      kashish&idevsec.com
+67912
+  Tobias Blomberg
+    Tobias Blomberg
+      iana&cyberspejs.net
+67913
+  Industria Activa
+    Sebastián Bertón
+      sebastian&industriaactiva.com.py
+67914
+  Illium AC Inc.
+    Daniel Daogaru
+      dd&ILLIUM.AI
+67915
+  Uwin Infosys Co., Ltd.
+    Sunguk Bae
+      imbsu&uwin.co.kr
+67916
+  RexCool Technology Co., Ltd.
+    Song Zhi Peng
+      21374646&qq.com
+67917
+  kuncom
+    Johnny Wang
+      HJ.wang&kuncomputing.com
+67918
+  Yunke Internet (Zaozhuang) Technology Co., Ltd.
+    Yunchao Ma
+      myunco&126.com
+67919
+  Enterprise Open
+    João Ribeiro
+      info&enterpriseopen.com
+67920
+  Global-Sec GmbH
+    Gerald Luef
+      office&global-sec.de
+67921
+  pei tel Communications
+    André Martin
+      it&peitel.com
+67922
+  Briclinks Africa Plc
+    Mohammed  Buhari
+      mohammed.buhari&btel.com.ng
+67923
+  Karl Segerström AB
+    Stefhan Stjärnås
+      stefhan&somlos.se
+67924
+  WITRON Group
+    Andreas Gradl
+      agradl&witron.de
+67925
+  Airplus İklimlendirme Teknolojileri Sanayi ve Ticaret Ltd. Şti.
+    Ufuk Özyurt
+      ufuk.ozyurt&airplus.com.tr
+67926
+  Unleash Networks Private Limited
+    VIVEK RAJAGOPALAN
+      vivek&unleashnetworks.com
+67927
+  Leuchtturm-Software GmbH
+    Andreas Huth
+      info&leuchtturmsoftware.de
+67928
+  Eniris
+    Bart Verheecke
+      info&eniris.com
+67929
+  ifm efector gmbh
+    Javier Massanell
+      javier.massanell&ifm.com
+67930
+  Ohme Operations Limited
+    David Watson
+      iaadmin&ohme-ev.com
+67931
+  Fyorin
+    Brian Vella
+      brian&fyorin.com
+67932
+  Tigercat Industries
+    Dann Overvelde
+      dovervelde&macdonaldsteel.com
+67933
+  I.S.E. Ingegneria dei Sistemi Elettronici s.r.l.
+    Riccardo Palomba
+      riccardo.palomba&ise-srl.com
+67934
+  PONA Teknoloji Bilisim San. Tic. Ltd. Sti.
+    Yusuf Ozbilgin
+      iana&pona.com.tr
+67935
+  Obsidian Global, LLC.
+    Shawn Rene
+      srene&obsidiang.com
+67936
+  XplicitTrust GmbH
+    Daniel Stutz
+      info&xplicittrust.com
+67937
+  PT Kodingin Digital Nusantara
+    Amir Zuhdi Wibowo
+      cakadi190&gmail.com
+67938
+  Hark Labs, Inc.
+    Kenneth Yang
+      kenneth.yang&hark.com
+67939
+  Crelis Labs Pte. Ltd.
+    Ketan Mangal
+      support&crelis.ai
+67940
+  Epiqueera Private Limited
+    Epiqueera Engineering
+      contact&epiqueera.com
+67941
+  Sin-Pie
+    F1ynn Zhan9
+      iana&sin-pie.cn
+67942
+  Net-Base Software GmbH
+    Markus Roedling
+      netsign&net-base-software-gmbh.de
+67943
+  PUH CHEMIROL sp. z o.o.
+    Jan Tonak
+      pen&chemirol.com
+67944
+  iTuendo B.V.
+    Jordan van den Akker
+      pki&ituendo.com
+67945
+  PurFoods, LLC d/b/a Mom's Meals
+    Bonnie Phillips
+      bonnie.phillips&momsmeals.com
+67946
+  Sentriko Pte. Ltd.
+    David Pilgrim
+      standards&sentriko.com
+67947
+  PQ Sec
+    CHRIS LIAW MAN CHEON
+      chrisliaw&gmail.com
+67948
+  agent-fleet-manager
+    James Mitchell
+      agentfleetmanager&gmail.com
+67949
+  neuroplastio
+    Anatolii Rugalev
+      toly&neuroplast.io
+67950
+  Kaunismetsä Oy
+    Tommi Puranen
+      tommi.puranen&lammoksioy.fi
+67951
+  LBC Frakt i Värmland AB
+    Anders Lööf
+      anders.loof&lbcfrakt.com
+67952
+  Malung-Sälen kommun
+    Jan Olof Larsson
+      janolof.larsson&malung-salen.se
+67953
+  RGB Technology Sp. z o.o.
+    Bartosz Jozwiak
+      zaopatrzenie&rgbtechnology.pl
+67954
+  Instituto Colombiano de Normas Técnicas y Certificación - Icontec
+    Ronald Alexis Marin Fonseca
+      rmarin&icontec.org
+67955
+  Yates Technology Group, LLC
+    Julian Yates
+      admin&yatestg.com
+67956
+  Neia S.A.S
+    Edgar Morán
+      edgar&neiatec.com
+67957
+  ASIGINT srl
+    Michele Fiorentino
+      michele.fiorentino&asigint.it
+67958
+  Tucuvi Care
+    Gerardo Sancho
+      g.sancho&tucuvi.com
+67959
+  Shenzhen Ficotek Photonics Co, Ltd.
+    howard zhang
+      howardzhang&ficotek.cn
+67960
+  PC Partner Group Limited
+    Joey Wang
+      serverteam&pcpartnertechnology.com.sg
+67961
+  SK Broadband Co., Ltd.
+    Jongbae Moon
+      moonjb&sk.com
+67962
+  HIPERSIGN TECHNOLOGIES
+    SHIHABUDHEEN THEKKEMURI MUSTHAFA
+      shihumustafa&gmail.com
+67963
+  Bajada Labs LLC
+    Kevin Cooper
+      pen&bajadalabs.com
+67964
+  ME-Media
+    Mattias Ellerot
+      mattias&ellerot.se
+67965
+  LGMS Berhad
+    Kenneth Shak
+      kenneth&lgms.global
+67966
+  Viti Tecnologia Ltda
+    Leonardo Cavalcante Lopes
+      leonardo.lopes&vititecnologia.com.br
+67967
+  Opus Logic B.V.
+    Claude Daha
+      claude&opuslogic.eu
+67968
+  DarhtTech Solutions Ltd
+    Vincent Otu
+      darht2005&gmail.com
+67969
+  Karpeles Lab Inc
+    Mark Karpeles
+      mark&klb.jp
+67970
+  DAMPSOFT GmbH
+    Timm Meusel
+      it&dampsoft.de
+67971
+  HEALTH LEVEL INC.
+    Parag Paranjpe
+      itadmin&healthlevel.com
+67972
+  Auris Health, Inc.
+    Phil Dang
+      PDang&its.jnj.com
+67973
+  CloudRaker Inc.
+    Baptiste Laget
+      pki&cloudraker.com
+67974
+  Enkory
+    Enkory OID Administrator
+      buifl&outlook.com
+67975
+  Arroyo Riemann Technologies SpA
+    Junior Enrique Arroyo Carmona
+      contacto&artriemann.com
+67976
+  Vizio Inc
+    Gregg Mueller
+      Gregg.Mueller&vizio.com
+67977
+  Blanes
+    Luiz Blanes
+      blanes&blanes.com.br
+67978
+  Kegai Cool
+    zhang wen shun
+      terry.zhang&kegai.cool
+67979
+  Nodexa Corp.
+    Richard Simard
+      rsimard&nodexa.ca
+67980
+  Veesta World Company
+    Hodjat Toraby
+      h.toraby&gmail.com
+67981
+  Corporación DAECGE S.A.C.
+    Jose Diaz
+      jose.diaz&daecge.net
+67982
+  Moultbase Internal
+    Mézes Kende Noel
+      mezeskende&moultbase.com
+67983
+  Cloud Engines
+    Brad Dietrich
+      info&cloudengines.com
+67984
+  Carrion Group, LLC
+    David Carrion
+      sales&carriongroup.com
+67985
+  Futuri Power
+    Bayo Adegbola
+      adebayo&futuripower.com
+67986
+  Volyan Labs Pvt Ltd
+    Anand Kumar
+      support&volyanlabs.com
+67987
+  Jooneli Inc. Pvt. Ltd.
+    Apar Thebe
+      cubeprocess&gmail.com
+67988
+  LunaLabs
+    Nekomakura
+      neko-makura&outlook.com
+67989
+  Shooketh Inc.
+    Shooketh Platform Team
+      platform&shooketh.com
+67990
+  fal - Features & Labels, Inc.
+    Mike Christopher
+      iana-requests&fal.ai
+67991
+  MULTIMEDIA SYSTEMS s.r.o.
+    Deniel Bartoncik
+      bartoncik&mmsystems.cz
+67992
+  Agent Substrate
+    Taahir Ahmed
+      ahmed.taahir&gmail.com
+67993
+  Guardexy s.r.o.
+    Svetozar Nosko
+      security&guardexy.eu
+67994
+  Elias Zeidler
+    Elias Zeidler
+      iana&eliaszeidler.de
+67995
+  Ambord Tech GmbH
+    Patrick Ambord
+      patrick&ambord.tech
+67996
+  Argenox
+    Gustavo Litovsky
+      info&argenox.com
+67997
+  Polymath Labs
+    Jason Shiffer
+      contact&polymath.engineer
+67998
+  F7N Labs
+    Steve Davis
+      f7nlabs&outlook.com
+67999
+  Arukhan Solucoes em Sigilo e Inteligencia Artificial LTDA
+    Wellington Fernandes Silvano
+      contato&arukhan.com.br
+68000
+  Syntaxis Technologies
+    Konstantinos Goniadis
+      info&syntaxis.co.uk
+68001
+  GiiGio
+    Stefan B. Christensen
+      pen-to&giig.io
+68002
+  Parivartan Technologies Pvt. Ltd.
+    Shivajee Rao Sharma
+      srs&parivartan.io
+68003
+  Adaptive Imaging Systems Inc
+    John Portzer
+      admin&adaptiveimagingsystems.com
+68004
+  Art Official Intelligence LLC
+    Chris C Smith
+      word-creation&tutamail.com
+68005
+  Living Dimensions Ltd. Co.
+    Chris C Smith
+      word-creation&tutamail.com
+68006
+  PACSRAPOR TIBBI GORUNTULEME SAGLIK HIZMETLERI DANISMANLIK VE BILISIM SANAYI TICARET LIMITED SIRKETI
+    Hakan Cicek
+      admin&pacsrapor.com
+68007
+  Diagnovolt ltd
+    Gurpreet Singh
+      Gsingh&diagnovolt.com
+68008
+  Technopolis GmbH
+    Karim Hajou
+      info&tpolis.de
+68009
+  ThinkEx Holdings Pty Ltd
+    Christian Clark
+      christian.clark&efex.com.au
+68010
+  Uttera Labs S.L.
+    Hugo L. Espuny
+      hec&espuny.net
+68011
+  RIOSA-Refinacion Industrial Oleicola S.A.
+    Hugo L. Espuny
+      hec&espuny.net
+68012
+  Espuny Networks
+    Hugo L. Espuny
+      hec&espuny.net
+68013
+  DMT-Hardware
+    David Sipos
+      info&dmt-hw.com
+68014
+  Egypt Trust Company for Electronic Signature and Information Security
+    Mohamed AbdelFattah
+      mabdelfattah&egypttrust.com
+68015
+  James Quinley
+    James Quinley
+      jamesq&obsidiancorestudios.com
+68016
+  UQ seiot
+    Jiang Jun
+      jiangj&se-iot.cn
+68017
+  DistKontrol
+    Dmitry
+      888&distkontrol.com
+68018
+  Christian Baumann
+    Christian Baumann
+      christian_b97&gmx.de
+68019
+  Vionis GmbH (scopecell)
+    PEN Administrator
+      pen&scopecell.com
+68020
+  Photon Smart
+    Abdelrahman Osama Anwar
+      abdelrahman&photonsmart.tech
+68021
+  Digital panel Tech
+    chee BALUBA MBOMA
+      chee.mboma&aol.fr
+68022
+  Cifrid SpA
+    Gustavo Moura
+      iana.906219f5&cifrid.com
+68023
+  KRK Labs LLC
+    Kevin R Kennedy
+      support&krklabs.com
+68024
+  Nooran Energy Sabz Khavarmiane Co.
+    Ali Almasi
+      al1almasi&outlook.com
+68025
+  Vase Digital Trust (Pty) Ltd
+    Martin Modise Moralo
+      martin.moralo&vasedigital.com
+68026
+  Unsung Limited
+    Andrew Willett
+      andrew.willett&unsungltd.com
+68027
+  LambdaQ Labs Private Limited
+    Ninad Chandorkar
+      ninad&lambdaq.org
+68028
+  Cristiano Valentini
+    Cristiano Valentini
+      hyppo1977&gmail.com
+68029
+  Clubins
+    Nikolaus Einhauser
+      niko&clubins.de
+68030
+  Zaripov renet
+    Renet Zaripov
+      Renetzaripov&gmail.com
+68031
+  4THEWALL
+    Cihangir Karalar
+      cihangir.karalar&4thewall.com
+68032
+  LUIGI AI GmbH
+    Manuel Pfender
+      connect&luigiai.de
+68033
+  InVision Medical Technology Corporation
+    David Ouyang
+      david&invisionmedtech.com
+68034
+  techuz
+    JunWoo AHN
+      ahnjw88&gmail.com
+68035
+  Separare LLC
+    Zhanjia Liu
+      abuse&93.nz
+68036
+  Yoroo Tech
+    Chen Xi
+      chenxi&sdnware.com
+68037
+  D3X Integral
+    Alain Kamuleta
+      alain.kamuleta&gmail.com
+68038
+  Kugler Benz GmbH
+    Felix Kugler
+      felix&kalkyl.de
+68039
+  AFK OPTIMIZATION SRL
+    PAUL BICHIS
+      Paul&afk.ro
+68040
+  Ben Kozlowski
+    Ben Kozlowski
+      kozlowski.ben&gmail.com
+68041
+  Praxis Health, PC
+    Charles E Dougherty III
+      cedougherty&gopxh.com
+68042
+  Kaypel Corp, S.L.
+    Martín Drot de Gourville
+      martindg&kaypel.com
+68043
+  HyperBit SRLs
+    Francesco Masala
+      fmasala&hyperbit.it
+68044
+  Hunesion Co., Ltd.
+    Hunesion HR & General Affairs Team
+      ga&hunesion.com
+68045
+  Laurus Software Technologies Pte Ltd
+    Samir Sinkar
+      samir.sinkar&laurasoftsg.com
+68046
+  武汉雨滴科技有限公司 (Wuhan yuderunx Technology Co., Ltd.)
+    王猛猛 (Wang Mengmeng)
+      zfeng&yudear.cn
+68047
+  Mainspring Energy, Inc
+    Jan Klube
+      jan.klube&mainspringenergy.com
+68048
+  Aquila Health PBC
+    Dan Harris
+      security&aquilahealth.com
+68049
+  Högbergs Skogstjänst i Värmland AB
+    Stefhan Stjärnås
+      stefhan&somlos.se
+68050
+  Bisotech India Private Limited
+    Prasad Pahinkar
+      pahinkar86&gmail.com
+68051
+  7systems GmbH
+    Oliver Königs
+      ok&7s.de
+68052
+  Königs + Woisetschläger GmbH
+    Oliver Königs
+      ok&kw.de
+68053
+  ILO Endoscopic Systems Inc.
+    LEANDRO ZUIN QUIBAO
+      leandro&ilousa.com
+68054
+  Morgan Philips Group SA
+    Bas Alblas
+      admin&morganphilips.com
+68055
+  Peerless Clothing Inc.
+    Joffrey Bienvenue
+      dnsadmin&peerless-clothing.com
+68056
+  MadSwan
+    Charles Swanberg
+      oid&mad-swan.com
+68057
+  Astro Baltics OÜ
+    Toomas Lepik
+      toomas.lepik&astrobaltics.eu
+68058
+  TechYc
+    zhang jian
+      danny.zhang&techyc.com
+68059
+  Brady Worldwide, Inc.
+    William McLane
+      iana-admin&bradycorp.com
+68060
+  Berkshire Hathaway Energy
+    Steve Gertz
+      steve.gertz&nngco.com
+68061
+  Duobus B.V.
+    Aram van Kruijssen
+      support&odixus.nl
+68062
+  EMIP S.R.L.
+    Nicolae Alexandru Rusan
+      alex.rusan&emip.ro
+68063
+  Entropysys
+    Justin Jin
+      namj99&entropysys.com
+68064
+  Infinitra Private Limited
+    Sai Pavan Nunna
+      contact&infinitra.tech
+68065
+  ALESTEL
+    Semenov Mikhail
+      mikhail.semenov&alestel.ru
+68066
+  Perodua Manufacturing Sdn. Bhd.
+    Muhammad Hakim Bin Kamaruddin
+      hakim.kamaruddin&perodua.com.my
+68067
+  General Directorate of Internal Protection
+    Papoe Marius-Andrei
+      ssi&dgpi.ro
+68068
+  Medilis
+    Gera Bider
+      gerab&medilis.ai
+68069
+  Dexa Solutions GmbH
+    Tim Behrendt
+      team&dexa.gmbh
+68070
+  Edatalia Data Solutions S.L.
+    Santiago Castaño
+      desarrollos&edatalia.com
+68071
+  Telag
+    Zdenek Svarc
+      zdenek.svarc&telag.com
+68072
+  Menger Engineering GmbH
+    Robert Menger
+      support&menger.group
+68073
+  Optris Gmbh & Co. KG
+    Karl Ruskowski
+      karl.ruskowski&optris.de
+68074
+  SuTan
+    Uttam Kumar Singh
+      support&sutan.in
+68075
+  EasyEST
+    Pavel Smirnov
+      legal&easyest.org
+68076
+  Sciesa, Sebastian Ariel
+    Sciesa, Sebastian Ariel
+      Sebastiansciesa&gmail.com
+68077
+  LUI & ASSOCIATI S.R.L.
+    STEFANO LUI
+      s.lui&luiassociati.it
+68078
+  Dijkstra Solutions Company
+    Walter Holm
+      walter.holm&dijkstrasolutions.com
+68079
+  Class II Solutions, LLC
+    Gregg DeMasters
+      gregg.demasters&c2sgaming.com
+68080
+  NSComm Technology Limited
+    Andy Tseng
+      andy&nscomm.net
+68081
+  Finlence Solutions Ltd
+    Mouhcine Zekkri
+      mouhcine.zekkri&finlence.com
+68082
+  0x307 Inc.
+    Security Officer
+      security&0x307.com
+68083
+  SARL QAREEB
+    Seif Eddine Haboul
+      sifedine.haboul&qareeb.io
+68084
+  Boreal Cryptosystems
+    Benoit de Mulder
+      bendemulder&borealcryptosystems.com
+68085
+  Vernetzen Pty Ltd
+    Luke King
+      service-admin&vernetzen.com
+68086
+  DELTA ELECTRONICS (AUSTRALIA) PTY LTD
+    Jay Cao
+      Jay.Cao&deltaww.com
+68087
+  Moksha Digital Software Private Limited
+    Deepak Sharma
+      services&mokshadigital.com
+68088
+  x-ion GmbH
+    Martin Bosner
+      iana&x-ion.de
+68089
+  TSI Middle East Information Technology Solutions LLC
+    Shouq Alhammadi
+      Shouq.Alhammadi&tsi.tech
+68090
+  Rihs Dayan
+    Rihs Dayan
+      postmaster&rihsd.ch
+68091
+  BAIZERLABS
+    Lucas Baizer
+      lucasallenbaizer&gmail.com
+68092
+  ChoicePDF
+    Niko Icardo
+      niko.icardo.engineering&gmail.com
+68093
+  武汉前沿聚联科技有限公司 (Wuhan AITZ Technology Co., Ltd.)
+    王群 (WANG.Qun)
+      wang.qun-XC&outlook.com
+68094
+  SCM Verlagsgruppe GmbH
+    IT Services
+      it&scm-verlagsgruppe.de
+68095
+  KuteLabs
+    Tom FAUVET
+      contact&kutelabs.com
+68096
+  Sphyrna Security
+    Paul Dufresne
+      pauldufresne&sphyrnasecurity.com
+68097
+  COPYRIGHT INTERNATIONAL
+    Daniel KORDHONI
+      daniel&kordhoni.com
+68098
+  MG Group
+    Mariusz Gieparda
+      max&mg-group.ltd
+68099
+  Zero Medium, LLC
+    Colin Parcell
+      colin&zeromedium.com
+68100
+  Tricarai, LLC
+    Keith Ward
+      keith.ward&tscpllc.com
+68101
+  Fiscalía General de Justicia del Estado de México
+    Mario Enrique Barragán Rodriguez
+      mbarragan9205&gmail.com
+68102
+  Wolfspeed
+    David Guynn
+      david.guynn&wolfspeed.com
+68103
+  Provecta
+    Leon Scott
+      leon&provecta.org
+68104
+  Rifa Achrinza
+    Rifa Achrinza
+      iana-pen&achrinza.com
+68105
+  SUKO KUO
+    SUKO KUO
+      su&okuso.uk
+68106
+  FINANCE WIKI GLOBAL LIMITED
+    Qiqi Wang
+      financewiki&maxxspace.com
+68107
+  ISP Technology
+    Sarah, Kerr
+      sarah.kerr&isptechnology.ca
+68108
+  DigitalCryptogram
+    casey chao
+      casey&digitalcryptogram.com.tw
+68109
+  TechTies
+    Gerald Weber
+      weberge42&gmail.com
+68110
+  Wienburg GmbH
+    Markus Barenhoff
+      hostmaster&wienburg.io
+68111
+  Nextwave Broadcast B.V.
+    Marlo van Gils
+      marlo.van.gils&nextwavebroadcast.com
+68112
+  上海市数字证书认证中心有限公司（Shanghai Electronic Certification Authority Co., Ltd.）
+    Alvin.Wang
+      wangjiatai&sheca.com
+68113
+  AuthTake
+    Ahmet Şahin
+      ahmet.sahin&authtake.com
+68114
+  SORIN CRM SAS
+    FLEURY QUENTIN
+      oid&cf.microport.com
+68115
+  Arbeitssaal Gatrobe e. V.
+    Constantin Rotzoll
+      it&gatrobe.de
+68116
+  Lotus Communication Systems Inc.
+    Houman Sadeghi Kaji
+      h.sadeghikaji&lotuscomsys.com
+68117
+  Arch Systems, Inc.
+    Sunao Shirakawa
+      techinfo&archsystem.com
+68118
+  Autarq SI GmbH
+    Cornelius Paul
+      Cornelius.Paul&autarq.com
+68119
+  Tyree Zacharopoulos
+    Tyree Zacharopoulos
+      tyree&tyree.ca
+68120
+  Vollix
+    NA
+      2lc7qvbn&anonaddy.com
+68121
+  BackendLab
+    Yusuf Özer
+      iana&backendlab.com
+68122
+  ANSY-L(China)
+    Lettice Jimmy
+      lettice-jimmy&outlook.com
+68123
+  BEXA3 INOVA SIMPLES (I.S.)
+    Leonardo Xavier
+      leonardocxavier.lx&gmail.com
+68124
+  Companion Tech Solutions Co., Ltd.
+    Jeerawat Wannasiri
+      jeerawat&companiontech.net
+68125
+  Elite Technology Digital Solutions SPC
+    Mehran Shokrani
+      shokrani.mehran&gmail.com
+68126
+  Shenzhen Star Instrument Co., Ltd.
+    Laurel Wang
+      laurel&szstar.com
+68127
+  Fabio Traetta
+    Fabio Traetta
+      fabio.traetta&gmail.com
+68128
+  ANSY-L
+    Lettice John
+      admin&uwiki.cc.cd
+68129
+  Ben Monypenny
+    Ben Monypenny
+      accounts&innofundo.com
+68130
+  Getinge AB
+    Fredrik Ågren
+      fredrik.agren&getinge.com
+68131
+  Stefan Schmidt-Egermann
+    Stefan Schmidt-Egermann
+      iana.org&hightrusted.net
+68132
+  Feryx
+    James Ferris
+      james&feryx.io
+68133
+  The Shuffling Swan Holding sp. z o.o.
+    Łukasz Łabędź
+      hello&tssholding.com
+68134
+  Global Modern Telecom Solutions - Globitel
+    Samer Halawa
+      samer.halawa&globitel.com
+68135
+  Harrer Ingenieure GmbH
+    Christian Meyer
+      hi-it&harrer-ing.net
+68136
+  Phoneshift SARL
+    Gilles Degottex
+      phoneshift&proton.me
+68137
+  dried-up-udon
+    dried-up-udon
+      nt78&outlook.jp
+68138
+  Fasoo AI Co., Ltd.
+    Strategic Planning team
+      StrategicPlanning&fasoo.com
+68139
+  CastNet, Inc.
+    Bart Holzer
+      info&castnet.ai
+68140
+  Steinemann Technology AG
+    Steinemann IT
+      administrator&steinemann.com
+68141
+  Smiths Detection Group Limited
+    Domain Admin
+      mb-domain-admin&smithsdetection.net
+68142
+  Cronje Global Sovereign Holdings Infrastructure & Intelligence LLC
+    Director
+      director&cgsh.global
+68143
+  Motorola Solutions (Enterprise Devices)
+    Tim Erickson
+      tim.erickson&motorolasolutions.com
+68144
+  Black Diamond Technologies
+    Alec Davis
+      alec&bdt.co.nz
+68145
+  MEDContext LLC
+    Ilich Reyes
+      ilich&medcontext.com
+68146
+  Autel Digital Power Co., Ltd.
+    TIAN ANYU
+      tiananyu&autel.com
+68147
+  Nanjing Chaohu Information Technology Co., Ltd.
+    Lv Wenchao
+      lvwenchao.cc&gmail.com
+68148
+  Ben Coremans
+    Ben Coremans
+      coremans-oid&outlook.com
+68149
+  Ministerium für Schule und Bildung NRW
+    Sascha Winandy
+      fp-referat133&msb.nrw.de
+68150
+  Pekao Faktoring Sp. z o.o.
+    Janusz Grudzień
+      jgrudzien&pekaofaktoring.com.pl
+68151
+  Fior Group Limited
+    James Patrick
+      james.patrick&fior.group
+68152
+  Betsi Cadwaladr University Health Board
+    Spencer Kenny
+      spencer.kenny2&wales.nhs.uk
+68153
+  Condutek Tecnologia e Servicos Ltda
+    Jose Junior Calin de Pierri
+      jose.pierri&condutek.com.br
+68154
+  Hero EMR LLC
+    Ling Zhou
+      lingzhou&heroemr.com
+68155
+  LENS AUDIO
+    David Rocher
+      david.rocher&lens-audiosystems.com
+68156
+  Wuxi Mazelu Heat Exchange Technology Co., Ltd.
+    Taotao Liu
+      sales&wxjnhr.com
+68157
+  Xperi
+    Evan Nevermore
+      evan.nevermore&xperi.com
+68158
+  MuXu IO
+    Alejandro Gonzalez
+      alex&muxu.io
+68159
+  Passport Financial Services Inc.
+    Alasdair Turnbull
+      alasdairturnbull&passportfinancial.com
+68160
+  Eurojust – European Union Agency for Criminal Justice Cooperation
+    Backoffice
+      backoffice&eurojust.europa.eu
+68161
+  Guangzhou Mofiu Technology Co., Ltd
+    Eason Huang
+      support&mofiu.com
+68162
+  RetiSpec Inc.
+    Nir Oren
+      nir&retispec.com
+68163
+  NO1MSP LTD
+    Ben Clark
+      info&no1msp.com
+68164
+  SP-COM
+    Maxim Gorbushin
+      Max&sp-com.ru
+68165
+  SSO-LABS INC
+    Brian Vicente
+      brian&sso-labs.com
+68166
+  rsanders16 llc
+    Ryan Sanders
+      llc&rsanders16.org
+68167
+  Pixelcowboys
+    Justin Back
+      jb&pixelcowboys.de
+68168
+  Septimus Johnson
+    Septimus Johnson
+      septimus.johnson&simplenet-solutions.de
+68169
+  Domsjö Fabriker AB
+    Håkan Thelin
+      hakan.thelin&domsjofiber.com
+68170
+  Övik Energi AB
+    Håkan Thelin
+      hakan.thelin&domsjofiber.com
+68171
+  FLOX
+    Dmitrii Rubakha
+      rubakhapc&gmail.com
+68172
+  TELUS Digital
+    Tony Ironside
+      tony.ironside&telusdigital.com
+68173
+  Steelhead Specialty Group
+    Wesley Falconer
+      wesleyf&ccsreno.com
+68174
+  Niak Automation
+    Marcin Czupryniak
+      marcin&niakautomation.com
+68175
+  Drogueria TN Cosmos SA
+    Simon Kaufmann
+      at&tncosmos.com
+68176
+  Tucuvi Care, S.L
+    Marcos Rubio
+      marcos&tucuvi.com
+68177
+  Network Information Systems, Inc.
+    Johnathan Robinson
+      jrobinson&nisystems.net
+68178
+  Droseri
+    Carn Cheunsiri
+      carn&droseri.com
+68179
+  西安普创电子科技有限公司 (Xi'an Puchuang Electronic Technology Co., Ltd.)
+    王小冬 (Wang Xiaodong)
+      1170870971&qq.com
+68180
+  Quellkollektiv e.V.
+    Thomas Lindner
+      vorstand&quellkollektiv.net
+68181
+  National Field Representatives
+    Anthony Ryba
+      softreg&nfronline.com
+68182
+  OhrTech
+    Maxwell Dreytser
+      maxwell.dreytser&ohrtech.net
+68183
+  Lake Ave Labs LLC
+    Justin Harbour
+      hostmaster&lakeavelabs.com
+68184
+  Clevvi
+    James Deck
+      iana.pen&clevvi.com.au
+68185
+  Beijing Zohetec Company
+    Yuan Chao
+      yuanchao&zohetec.com
+68186
+  CompecTA
+    Ekrem Seren
+      ekrem&compecta.com
+68187
+  Cybrave
+    Charlie Zheng
+      charlie.zheng&cybrave.com
+68188
+  The M.E.N.D. BioSimulator Inc.
+    Yang Sungwook
+      jrgyber&mendbiosim.com
+68189
+  SPM Medica S.r.l.
+    Irene Oppido
+      info&spmmedica.com
+68190
+  Kremer Industriële Automatisering
+    Michiel Bos
+      KIAEngineering&kremer.nl
+68191
+  NORTHERN POWERGRID (NORTHEAST) PLC
+    Thomas Skeet
+      Thomas.Skeet&northernpowergrid.com
+68192
+  WORLD WIDE GLOBAL TELEVISIÓN, SL
+    Julio César de la Orden Ossel
+      julio.orden&globaltv.es
+68193
+  GDS Pioneering Light Limited
+    Adam Cooper
+      adam.cooper&gds.uk.com
+68194
+  SwiftBNG
+    Fayez Ali Adeel
+      faa&swiftbng.com
+68195
+  Caelith Werkz
+    Jeremy Hawkins
+      ops&caelith.xyz
+68196
+  Allocycle LLC
+    James Lopez
+      james&allocycle.com
+68197
+  Salvatore Barone
+    Salvatore Barone
+      salvatore_bar&hotmail.it
+68198
+  Watchtower Monitoring
+    Petri Alestalo
+      ianapen.quality383&passmail.net
+68199
+  Ilara GmbH
+    Marcus Köny
+      mkoeny&ilara.de
+68200
+  ucs datacenter GmbH
+    Marco Windhausen
+      entwicklung&ucs.cloud
+68201
+  Translational Imaging Innovations, Inc.
+    Eric Buckland
+      eric&tiinnovations.com
+68202
+  Alakazam Labs
+    Rosson Long
+      k5&alakazamlabs.com
+68203
+  Javier Ledesma
+    Javier Ledesma
+      javier&t28.io
+68204
+  QryptexAI, Inc.
+    Satish Bommareddy
+      satish&qryptex.ai
+68205
+  Shimousa Systems Corporation
+    Akio Yamamoto
+      info&shimousa.com
+68206
+  TAISHAN TECHNOLOGY GROUP LIMITED
+    Alex Liang
+      contact&tunapay.ai
+68207
+  Åkerfeldt transport AB
+    Hannes Gottberg
+      gottberg97&outlook.com
+68208
+  gonsoTeaM
+    Gustavo García Ruiz
+      gustavogarciaruiz&icloud.com
+68209
+  RORO QUANTUM AI TECHNOLOGY LLC
+    MUZAFFER GOLCU
+      mg&roroquantum.com
+68210
+  Dream Internet Services
+    Muhammad Imran Shahzad
+      imran&dreamnet.com.pk
+68211
+  Venice Security Inc.
+    Or Vaknin
+      iana&venice.io
+68212
+  United Data Technologies
+    Richard Reynoso
+      Richard.Reynoso&udtonline.com
+68213
+  Cablestreet Ltd
+    Humza Bobat
+      humza.bobat&cable.st
+68214
+  Tescaria LLC
+    Keith Ward
+      keith.ward&tscpllc.com
+68215
+  Revio Cyber Security
+    John Baird
+      john.baird&revio.tech
+68216
+  ScarletOps LLC
+    Jeremy Burroughs
+      contact&scarlet-ops.com
+68217
+  pbb online service
+    Joerg Moeller
+      jm&pbbos.com
+68218
+  Tessonova Systems Private Limited
+    Pranay Choudhary
+      pranay&tessonova.com
+68219
+  EROOM Co., Ltd
+    Jaehoon Jeong
+      apro&e-room.kr
+68220
+  SSCert
+    Ali Rahal
+      alir.rahal&gmail.com
+68221
+  BEYON CONNECT COMPANY W.L.L
+    Kaspar Bomholtz
+      kaspar.bomholtz&beyonconnect.com
+68222
+  tukushityann
+    yuu yamasaki
+      yuu&tukushityann.net
+68223
+  Inovar +AZ – Sistemas de Informação
+    Danilo Saraiva
+      dsaraiva&inovar-mais.pt
+68224
+  Visy Oy
+    Jasu Ahonen
+      security&visy.fi
+68225
+  Gatti Construction GmbH
+    Christof Stührmann
+      snmp&gatti-services.com
+68226
+  Kelnik Studios LLC
+    Denis Iurev
+      denis.yurev&kelnik.ru
+68227
+  Recorded Future, Inc
+    Martin Forssen
+      maf&recordedfuture.com
+68228
+  VISE Smart Building SRL
+    Mihai-Valentin Pavel
+      office&vise-sb.com
+68229
+  Lightweb Inc.
+    Jeff Harris
+      ops&lightweb.net
+68230
+  Clinic for Colon and Rectal Surgery
+    Loretta Gaither
+      ccrs.administrator&gmail.com
+68231
+  D.M Entry Point
+    Daiki Honda
+      dmentrypoint&gmail.com
+68232
+  AMX Medical Systems
+    Anuj Sharma
+      amxmedicalsystems&gmail.com
+68233
+  ARNOUT.PRO
+    ARNOUT VAN DER ELST
+      oid&arnout.pro
+68234
+  Honeywell technologies IA IMC
+    Benji Wang
+      benji.wang&honeywell.com
+68235
+  MisaLabs Inc
+    Jan Grzybek
+      jan&misalabs.ai
+68236
+  Exowatt, Inc.
+    Kurt Gscheidle
+      it&exowatt.com
+68237
+  Changzhou Yunzhe Network Technology Co., Ltd‌
+    Weiping Chen
+      120670915&qq.com
+68238
+  Robert Burns
+    Robert Burns
+      bob.burns22&gmail.com
+68239
+  RG Energy
+    Raymond Greenfield
+      rg&rg.org.nz
+68240
+  famicom
+    shin ill kim
+      lsy3401&daum.net
+68241
+  Envitrans Private Limited
+    Dr Sudhanshu Kumar
+      dev.sk&envitrans.com
+68242
+  MINISTRY OF PETROLEUM AND MINERAL RESOURCES-MOPMR
+    Ahmad Moharram
+      amoharram&petroleum.gov.eg
+68243
+  Takamol EG
+    Ahmad Moharram
+      amoharram&takamol.eg
+68244
+  Acutiv
+    Saqib Mahmood
+      saqib.mahmood&acutiv.com
+68245
+  Bergvik Skog Öst AB
+    Lise-Lotte Swing
+      lise-lotte.swing&bergvikskogost.se
+68246
+  QUONSE S.A.S.
+    Jose Lizcano
+      jose.lizcano&quonse.com
+68247
+  Grano Technology Ltda
+    Régis Ferraz Almeida
+      ti&granotech.com.br
+68248
+  SETUP Protokolltester GmbH
+    Klaus Bauer
+      iana&protokolltester.de
+68249
+  SPANISH TILE FROM NULES SAU
+    Maria Dolores Pitarch
+      mdpitarch&serviplana.es
+68250
+  Transorix
+    Transorix Administration
+      info&transorix.com
+68251
+  qirobotics
+    刘甲佳 (Liu Jiajia)
+      liujiajia&qirobotics.cn
+68252
+  NCODI Inc.
+    NCODI PEN Administrator
+      public&ncodi.co.kr
+68253
+  Gerege Systems LLC
+    Bayarsaikhan Otgonbayar
+      bayarsaikhan.o&gerege.com
+68254
+  Het Nederlandse Rode Kruis Dienst Communicatie en Informatie
+    Riekelt Brands
+      rbrands&rodekruis.nl
+68255
+  Black Squeak
+    Alex Harradine
+      support&blacksqueak.com
+68256
+  Applied Intuition Inc.
+    Sadath Syed
+      sadath.syed&applied.co
+68257
+  U2WKOREA
+    Muncheon Yoo
+      mc.yoo&u2w.co.kr
+68258
+  LaunchFlow UK Limited
+    Shujaat Chaudary
+      shujaat&launchflow.co.uk
+68259
+  inimax co.
+    ju, yongjun
+      ini_subscription&inimax.co.kr
+68260
+  IMCO POWER, s.r.o.
+    Juraj Žirka
+      snmp&zbrill.sk
+68261
+  UEM TECHNOLOGIES PRIVATE LIMITED
+    Ashish Singh
+      admin&uemtechnologies.com
+68262
+  Recos IC AG
+    Urs Wüst
+      hostmaster&recos-ic.ch
+68263
+  IMF Network & Data Ltda
+    Rafael Barboza
+      rafael&imfnetwork.com.br
+68264
+  PGD PROCESOS DE GESTION DOCUMENTAL SAS
+    Lizeth Carolina Castañeda Orozco
+      contacto&pgd.com.co
+68265
+  TFTSR
+    Shaun Arman
+      sarman&tftsr.com
+68266
+  QTeknoloji
+    Muzaffer AKYIL
+      info&qt.net.tr
+68267
+  Raccoon Tail
+    Technical Administration
+      contact&rtail.dev
+68268
+  AskRalph Engineering B.V.
+    Ralph Plantagie
+      info&askRalph.nl
+68269
+  Smart Clinic
+    Robby Sikka
+      michael&getsmart.app
+68270
+  KYOLIS
+    Stéphane MANUSE
+      stephane.manuse&kyolis.com
+68271
+  My Smart Logon
+    Vincent Le toux
+      vincent.letoux&mysmartlogon.com
+68272
+  CloudPDF LTD
+    Bob Singor
+      hostmaster&cloudpdf.com
+68273
+  IT-GURU MANAGED CYBER & TECHNOLOGIES SERVICES LTD
+    Meron Bitton
+      meron.bitton&it-guru.co.il
+68274
+  Zataverse LLC
+    Zachary Handley
+      z&zataverse.com
+68275
+  CATIM Pty Ltd
+    CATIM Technical Contact
+      techinfo&catim.co
+68276
+  Megavision Technology
+    Mikołaj Kobyliński
+      m.kobylinski&megavision.pl
+68277
+  AR Co., Ltd.
+    YOON INHO
+      ihyoon&arp.co.kr
+68278
+  T4r4L
+    Tera Lubo
+      tera.lubo.0&gmail.com
+68279
+  SecureKeyLab
+    Aleks Hort
+      contact&securekeylab.com
+68280
+  ZKP
+    President
+      cseh&zkp.ee
+68281
+  The Dumas IT Guy
+    Kyle Dumas
+      kyle.a.dumas&gmail.com
+68282
+  The Airgapped Maverick
+    Anwar Abu-Shayed
+      anwarabushayed&gmail.com
+68283
+  Hartren LLC
+    Zaid AlSafadi
+      zade&hartren.com
+68284
+  GZ AXEN Heat Pump Technology CO., LTD.
+    Robin Wang
+      robin.wang&axen-heatpump.com
+68285
+  BES International
+    Félix Saparelli
+      felix&bes.au
+68286
+  Yonga Teknoloji Mikroelektronik Ar-Ge Tic. A.S
+    CAGRI CAN UGUR
+      cagri.ugur&yongatek.com
+68287
+  LLC "Atlas Communication"
+    Maxim Klevtsov
+      info&wi-fi.click
+68288
+  KSE Software
+    Kurt Krueger
+      k.krueger&kse.de
+68289
+  Catalation Management Inc.
+    Pavel Kurinnoi
+      p.kurinnoi&gmail.com
+68290
+  Christian Jakob – COREpunkt.
+    Christian Jakob
+      christian.jakob&corepunkt.de
+68291
+  NARANJA Inc.
+    Junichiro Nakashima
+      info&naranja.co.jp
+68292
+  ISPClouds
+    Cristian Murilllo
+      Cristian&ispclouds.com
+68293
+  Bardin Tech
+    Vahid Zafari
+      v.zafari&bardin.tech
+68294
+  DEUTZ AG
+    Juergen Lukas
+      sioc&deutz.com
+68295
+  VHT FABRICACAO E COMERCIO DE EQUIPAMENTOS DE TELECOMUNICACAO
+    Silvio Ladeira
+      suporte&vht.com.br
+68296
+  iXora B.V.
+    Erwin Bleeker
+      Hello&iXora.eu
+68297
+  Moving Shadow Labs
+    Kristian Andros
+      k&movingshadowlabs.com
+68298
+  exentric
+    TANG HU
+      amos&exentric.com.tw
+68299
+  Stromea
+    Dr. Lucas Spohn
+      mail&stromea.de
+68300
+  CREDO-S LLC
+    Vasiliy Senichev
+      vs&credos.ru
+68301
+  CyberOsnova
+    Vasiliy Senichev
+      vs&cyberosnova.ru
+68302
+  ABUCO ICT s.r.o.
+    Ales Janicek
+      ales.janicek&abuco.cz
+68303
+  Nordeira Technologies
+    Alberto Estévez Caldas
+      Alberto.estevez&nordeira.cloud
+68304
+  Makercave Deutschland
+    Tizian Zimmermann
+      Info&makercave.de
+68305
+  Network Access Services Limited
+    Scott Pettit
+      spettit&vorco.net
+68306
+  i-Cell Mobilsoft Zrt
+    Venekei Gabor
+      gabor.venekei&icellmobilsoft.hu
+68307
+  it smart s.r.o.
+    Juraj Kundrat
+      info&itsmart.sk
+68308
+  YIYOL
+    Youngdo Lee
+      yiyol&yiyol.com
+68309
+  Capricorn Infotech India Pvt. ltd.
+    Rajesh Mittal
+      rajjesh&capricornindia.com
+68310
+  TIRASOFT
+    Nikolay Karetnikov
+      nkaretnikov&print-link.ru
+68311
+  Serverside Networks Inc.
+    Jesse Schokker
+      jesses&serverside.com
+68312
+  Byte Redes LTDA
+    Fabricio Martins
+      fabricio.martins&byteredes.com.br
+68313
+  Shane Pennicott
+    Shane Pennicott
+      shane.pennicott&gmail.com
+68314
+  tmlake
+    chang tian
+      tianchang&tmlake.com
+68315
+  CDAC Noida
+    Brahmanandha Prabhu R
+      brahmanandha&cdac.in
+68316
+  Boxtheta
+    Matheus Xavier Silva
+      mxavier&boxtheta.com
+68317
+  Abdelkader Boudih
+    Abdelkader Boudih
+      contact&seuros.com
+68318
+  Roberto Calcinelli (Encode LTD)
+    Roberto Calcinelli
+      contact&encode.ltd
+68319
+  Sebastien WENSKE
+    Sebastien WENSKE
+      noc&sw-servers.net
+68320
+  OPENSOFT INC
+    Brett Heap
+      service&opensoft.one
+68321
+  LOPAM.AI
+    Shraddhanand Mishra
+      contact&lopam.ai
+68322
+  Onelink Technologies Inc
+    Jeff Hope
+      jhope&1linktec.net
+68323
+  2RL SARL-S
+    Drif youssouf
+      admin&2rl.ai
+68324
+  Vladimir Andriyenko
+    Vladimir Andriyenko
+      vmchoice.soft&gmail.com
 
 
 End of Document
